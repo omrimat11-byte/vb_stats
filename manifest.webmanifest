@@ -1,6 +1,6 @@
 {
-  "name": "סטטיסטיקת כדורעף",
-  "short_name": "סטטיסטיקה",
+  "name": "VolleyStat",
+  "short_name": "VolleyStat",
   "lang": "he",
   "dir": "rtl",
   "start_url": "./",
