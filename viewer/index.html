@@ -364,7 +364,7 @@ const KEY = 'vbstats1', $ = s => document.querySelector(s), E = v => String(v ??
 let DB, saveErr = false;
 const VIEW = typeof VIEWDATA !== 'undefined'; // read-only copy for viewers (made with "קישור לצופים")
 if (VIEW) DB = VIEWDATA; else try { DB = JSON.parse(localStorage.getItem(KEY)); } catch (e) { saveErr = true; }
-if (!DB || !DB.M || !DB.M.length) DB = { M: [structuredClone(SEED)], cur: 0, si: 0, ri: 0 };
+let firstRun = false; if (!DB || !DB.M || !DB.M.length) { firstRun = !VIEW; DB = { M: [structuredClone(SEED)], cur: 0, si: 0, ri: 0 }; }
 let benchScope = 'set', seqM = localStorage.getItem('vbseq') === '1', repZ = null, view = VIEW ? 'ral' : 'code', rsi = 0, rcur = -1, sel = -1, nextS = null, team = null, undo = [], filt = 0, flash = '', confirmR = false, scope = 'match', AF = { scope: 'match', tm: 'A', p: '', s: 'A', q: '', rot: '', pha: '', aft: '', az: '', wp: '', wz: '', res: '' }, bigV = false, clipQ = [], lastTy = {}, subM = null, libM = null;
 const M = () => DB.M[DB.cur], S = () => M().sets[DB.si];
 const IDB = (() => { let d; const op = (m, f) => (d = d || new Promise((ok, no) => { const r = indexedDB.open('vbstats', 1); r.onupgradeneeded = () => r.result.createObjectStore('kv'); r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error); })).then(db => new Promise((ok, no) => { const tx = db.transaction('kv', m), q = f(tx.objectStore('kv')); tx.oncomplete = () => ok(q && q.result); tx.onerror = () => no(tx.error); })); return { get: k => op('readonly', s => s.get(k)), put: (k, v) => op('readwrite', s => s.put(v, k)) }; })();
@@ -858,7 +858,7 @@ function crtPre(b, e) {
 function stampAt(p, ax) { const T = rally().T, y = T[T.length - 1]; if (y && y.p === p && !y.at) { y.at = ax.split(',').map(Number); save(); draw(); } }
 const tXY = (x, d, bottom) => bottom ? [1.5 + x, 11 + d] : [10.5 - x, 11 - d];
 let vertM = localStorage.getItem('vbvert') === '1';
-const APPV = '13.12.26 · 34', TC0 = { A: '#f5c518', B: '#ff8066' }, tc = (m, t) => (m && m.T[t].col) || TC0[t];
+const APPV = '13.12.26 · 35', TC0 = { A: '#f5c518', B: '#ff8066' }, tc = (m, t) => (m && m.T[t].col) || TC0[t];
 const pct = (X, Y) => vertM ? `left:${X / 12 * 100}%;top:${Y / 22 * 100}%` : `left:${(22 - Y) / 22 * 100}%;top:${X / 12 * 100}%`;
 // a rectangle on the court: lateral X0..X0+w, length Y0..Y0+h
 const rectS = (X0, Y0, w, h) => vertM ? `left:${X0 / 12 * 100}%;top:${Y0 / 22 * 100}%;width:${w / 12 * 100}%;height:${h / 22 * 100}%` : `left:${(22 - Y0 - h) / 22 * 100}%;top:${X0 / 12 * 100}%;width:${h / 22 * 100}%;height:${w / 12 * 100}%`;
@@ -1151,7 +1151,7 @@ function addMatch(m, yt) {
   if (!m.g) m.g = /בנים|גברים|נערים/.test(m.comp || '') ? 'm' : newGen; newGen = 'f';
   const dup = DB.M.findIndex(x => x.date === m.date && x.T.A.name === m.T.A.name && x.T.B.name === m.T.B.name);
   if (dup >= 0 && !confirm('משחק עם אותן קבוצות ואותו תאריך כבר קיים. לפתוח עוד אחד?')) { DB.cur = dup; DB.si = DB.ri = 0; save(); return draw(); }
-  if (yt) m.yt = yt; DB.M.push(m); DB.cur = DB.M.length - 1; DB.si = DB.ri = 0; undo = []; view = 'setup'; save();
+  if (yt) m.yt = yt; DB.M = DB.M.filter(x => !(x.blank && x.sets.every(z => !z.R.length && !z.L.A.some(Boolean)))); DB.M.push(m); DB.cur = DB.M.length - 1; DB.si = DB.ri = 0; undo = []; view = 'setup'; save();
   flash = `נפתח משחק: ${m.T.A.name} - ${m.T.B.name}, ${m.T.A.P.length + m.T.B.P.length} שחקניות. בודקים מספרים ותפקידים, ממלאים טופס ושישיות.`;
   vidFor(); draw();
 }
@@ -1492,6 +1492,8 @@ document.addEventListener('keydown', e => {
   const a = T[attrI()] || { s: 'S' }, y = ['KeyJ', 'KeyK', 'KeyL', 'Semicolon', 'Quote'].indexOf(c); if (y >= 0 && (TY[a.s] || [])[y]) return attr('ty', TY[a.s][y]); const b = ['KeyU', 'KeyI', 'KeyO', 'KeyP'].indexOf(c); if (b >= 0 && a.s === 'A') attr('bl', b);
 });
 hlFromHash(); window.addEventListener('hashchange', () => { if (hlFromHash()) draw(); });
+// first time on this device: no sample game, start with a new game
+if (firstRun) { DB.M = [Object.assign(mkMatch('מכבי תל אביב', 'יריבה', new Date().toISOString().slice(0, 10)), { blank: 1 })]; DB.cur = DB.si = DB.ri = 0; view = 'setup'; save(); setTimeout(() => { if (DB.M.length === 1 && DB.M[0].blank && !document.querySelector('dialog[open]')) ACT.newm(); }, 600); }
 draw();
 
 window.addEventListener('resize', () => { splPlace(); if (czFit) czAuto(); placeY(); if (view === 'report' && repZ !== null && repZ !== 'fit') return; if (view === 'report') draw(); }); document.addEventListener('fullscreenchange', () => setTimeout(placeY, 50)); $('main').addEventListener('scroll', placeY);
