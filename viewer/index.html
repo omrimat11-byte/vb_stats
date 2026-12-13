@@ -48,6 +48,53 @@ body:has(#lastr:not([hidden])) main{padding-bottom:40px}
 .nbar{transform-box:fill-box;transform-origin:center}.nbar.grow{animation:grow .5s ease-out}@keyframes grow{0%{transform:scaleY(0);opacity:0}100%{transform:none;opacity:1}}
 #toast{position:fixed;bottom:56px;left:50%;transform:translate(-50%,20px);z-index:70;max-width:min(92vw,640px);background:#1f2733;color:var(--tx);border:1px solid var(--ln);border-inline-start:5px solid var(--ok,#2fbf71);border-radius:10px;padding:10px 16px;box-shadow:0 8px 30px #000a;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}#toast.on{opacity:1;transform:translate(-50%,0)}#toast.bad{border-inline-start-color:var(--bad,#e03145)}
 .stg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px}.stg label{display:flex;flex-direction:column;font-size:12px;color:var(--mu);gap:2px}.stg input{font-size:15px}
+#side{display:none}
+body.shell{--sw:216px}body.shell.rail{--sw:76px}body.shell.noside{--sw:0px}
+body.shell #side{display:flex;flex-direction:column;gap:2px;position:fixed;top:0;bottom:0;inset-inline-start:0;width:var(--sw);z-index:45;background:#0f1319;border-inline-end:1px solid var(--ln);padding:12px 10px calc(12px + env(safe-area-inset-bottom));overflow-y:auto}
+body.shell.noside #side{display:none}
+body.shell header,body.shell main{margin-inline-start:var(--sw)}body.shell #lastr{inset-inline-start:var(--sw)}
+#side .brand{display:flex;flex-direction:column;gap:6px;padding:4px 6px 12px;border-bottom:1px solid var(--ln);margin-bottom:6px}#side .brand b{font-size:15px;line-height:1.25}#side .brand select{font-size:13px;padding:4px 6px}
+#side .nv{display:flex;align-items:center;gap:10px;min-height:44px;padding:6px 10px;border:0;border-radius:10px;background:none;color:var(--mu);text-align:start;font-size:15px;font-weight:600}
+#side .nv:hover{background:#1a212b;color:var(--tx)}#side .nv.on{background:#202938;color:var(--tx)}#side .nv.on .ico{color:var(--A)}
+#side .ico{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+#side .nl{display:flex;flex-direction:column;min-width:0}#side .gsub{font-size:11px;font-weight:400;color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:140px}
+#side .nsp{flex:1}
+body.rail #side .brand{display:none}body.rail #side .nv{flex-direction:column;gap:2px;padding:6px 2px;font-size:11px;text-align:center}body.rail #side .gsub{display:none}
+@media (max-width:760px){body.shell{--sw:0px!important}body.shell #side{top:auto;bottom:0;left:0;right:0;width:auto;height:auto;flex-direction:row;padding:4px 4px calc(4px + env(safe-area-inset-bottom));border:0;border-top:1px solid var(--ln);overflow:visible}
+#side .brand,#side .nsp,#side .nx{display:none!important}#side .nv{flex:1;flex-direction:column;gap:1px;font-size:11px;padding:4px 0;text-align:center}#side .gsub{display:none}body.shell:not(.noside) main{padding-bottom:70px}body.shell #lastr{bottom:62px}}
+.hb.ph h1{font-size:22px;margin:0 4px}.chip{font-size:12px;padding:2px 10px;border-radius:20px;background:#202938;color:var(--mu)}
+.page.narrow{max-width:760px;margin-inline:auto}.page .card h3{margin:0 0 10px;font-size:16px}
+.hero{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px;margin:4px 0 14px}.hero h2{font-size:30px;margin:0;letter-spacing:-.01em}.hero p{margin:0 0 2px}.qa{display:flex;gap:8px;flex-wrap:wrap}.qa button{min-height:44px}
+.hgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px;margin-bottom:12px}.hgrid>.card{margin:0}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}.stat{background:var(--bg);border:1px solid var(--ln);border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:2px}.stat b{font-size:24px;font-variant-numeric:tabular-nums;direction:ltr;text-align:end}.stat span{font-size:13px}.stat small{font-size:11px;color:var(--mu)}
+.glist{display:grid;gap:8px}.gcard{display:flex;align-items:stretch;background:var(--bg);border:1px solid var(--ln);border-radius:12px;border-inline-start:4px solid var(--ln)}.gcard.win{border-inline-start-color:var(--ok,#2fbf71)}.gcard.loss{border-inline-start-color:var(--bad,#e03145)}
+.gmain{flex:1;display:grid;grid-template-columns:auto 1fr;grid-template-areas:"d b" "s b" "x x";gap:4px 12px;align-items:center;background:none;border:0;padding:10px 12px;text-align:start;color:var(--tx);min-height:0}
+.gd{grid-area:d;font-size:13px;color:var(--mu)}.gsets{grid-area:s;display:flex;gap:8px;font-size:13px;color:var(--mu);font-variant-numeric:tabular-nums}.gsets .swn{color:var(--tx);font-weight:700}.gcard.big .gmain,.hgrid .gmain{grid-template-columns:1fr;grid-template-areas:"d" "b" "s" "x"}.gcard.big .gsb{justify-content:flex-start}
+.gsb{grid-area:b;display:flex;align-items:center;justify-content:center;gap:10px;min-width:0}.gsb .tn{color:var(--c);font-weight:700;font-size:15px;max-width:16ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;unicode-bidi:plaintext}.gsb b{font-size:24px;font-variant-numeric:tabular-nums;background:#12161d;border:1px solid var(--ln);border-radius:20px;padding:0 12px}.gsb b i{font-style:normal;color:var(--mu);margin:0 4px}
+.badges{grid-area:x;display:flex;gap:6px;flex-wrap:wrap}.bd{font-style:normal;font-size:11.5px;padding:1px 8px;border-radius:10px;background:#202938;color:var(--mu)}.bd.ok{background:#173527;color:#7fe0ad}.bd.bad{background:#3a1b20;color:#ff9aa5}
+.gx{border:0;background:none;color:var(--mu);padding:0 12px;min-height:0}.gx:hover{color:var(--bad,#e03145)}.gcard.big .gsb b{font-size:30px}
+.next{display:flex;flex-direction:column;gap:4px;align-items:flex-start}.next b{font-size:18px}
+.tile{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;gap:2px 12px;text-align:start;padding:16px;border-radius:12px;min-height:72px;align-items:center}.tile .ico{grid-row:span 2;width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:1.6}.tile span{font-size:13px;color:var(--mu);font-weight:400}
+.ico{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.filt{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.filt input[type=search]{flex:1;min-width:200px;font-size:16px;padding:8px 12px}.mh{margin:16px 4px 8px;font-size:14px;color:var(--mu);font-weight:600}
+.lnk{background:none;border:0;color:var(--foc,#4d9fff);padding:0;min-height:0;font-weight:600}.empty{text-align:center;padding:30px}
+.split{display:grid;grid-template-columns:260px 1fr;gap:12px;align-items:start}.split>.card{margin:0}@media (max-width:900px){.split{grid-template-columns:1fr}}
+.tlist{display:flex;flex-direction:column;gap:4px}.trow{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;gap:0 8px;text-align:start;padding:8px 10px;border-radius:8px;background:none;border:1px solid transparent;min-height:0}.trow.on{background:#202938;border-color:var(--ln)}.trow small{grid-column:2}.tn2{font-weight:600}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:middle;align-self:center}.dng{color:#ff9aa5}
+.season{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin:0}.season.on{border-color:var(--A)}
+.srow{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 0;border-top:1px solid var(--ln)}.card h3+.srow{border-top:0}.srow small{display:block;color:var(--mu);font-size:12.5px;margin-top:2px}
+.sw{width:52px;height:32px;border-radius:16px;padding:0;min-height:0;background:#2a3341;border:0;position:relative;flex:none}.sw i{position:absolute;top:3px;inset-inline-start:3px;width:26px;height:26px;border-radius:50%;background:#fff;transition:inset-inline-start .15s}.sw.on{background:var(--ok,#2fbf71)}.sw.on i{inset-inline-start:23px}
+.acc{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.av{width:56px;height:56px;border-radius:50%;background:var(--A);color:#12161d;display:grid;place-items:center;font-size:26px;font-weight:800}
+.welcome{max-width:560px;margin:8vh auto 0;text-align:center;padding:20px;display:flex;flex-direction:column;align-items:center;gap:12px}.welcome h1{font-size:38px;margin:8px 0 0;letter-spacing:-.02em}.welcome p{color:var(--mu);font-size:17px;line-height:1.5;margin:0}
+.wact{display:grid;gap:10px;width:100%;margin-top:14px}.wact button{min-height:52px;font-size:17px}.small{font-size:13px}
+.wcourt{width:180px;aspect-ratio:2/1;border:3px solid #e8edf3;border-radius:4px;background:linear-gradient(90deg,var(--A) 0 50%,var(--B) 50%);opacity:.9;position:relative;margin-bottom:6px}.wcourt i{position:absolute;top:0;bottom:0;width:2px;background:#e8edf3}.wcourt i:nth-child(1){left:33.3%}.wcourt i:nth-child(2){left:50%;width:4px;margin-left:-1px}.wcourt i:nth-child(3){left:66.6%}
+.ogrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px}.out{display:flex;gap:14px;margin:0;align-items:flex-start}.out>.ico{width:30px;height:30px;flex:none;color:var(--A)}.out h3{margin:0 0 4px}.out p{margin:0 0 10px;font-size:13.5px;line-height:1.45}
+.pch{display:flex;align-items:center;gap:14px;margin-bottom:12px}.pno{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font-size:30px;font-weight:800;border:3px solid var(--c);font-variant-numeric:tabular-nums}
+.ctab td,.ctab th{text-align:center}.ctab td.nm{text-align:start}
+.trend{display:flex;align-items:flex-end;gap:6px;height:170px;padding-top:18px;overflow-x:auto}.tb{flex:1;min-width:34px;max-width:70px;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px}.tb span{width:70%;background:var(--A);border-radius:4px 4px 0 0;position:relative;min-height:2px}.tb span b{position:absolute;top:-18px;left:0;right:0;text-align:center;font-size:12px}.tb small{font-size:10.5px;color:var(--mu)}
+@media print{#side{display:none!important}body.shell header,body.shell main{margin:0!important}}
+
+body.shell:not(.noside) .home1{display:none}
 .tbar{display:none}.undot.big{font-size:17px;padding:8px 18px;font-weight:800}body.tab.crtm .tbar{position:sticky;top:0;z-index:5;background:var(--bg);padding:4px 0}#code .tbar{display:flex;align-items:center;flex-wrap:wrap}body:not(.tab) .tbar [data-a=tools],body:not(.tab) .tbar .undot,body:not(.tab) .tbar>.mu{display:none}.subt{border-inline-start:4px solid var(--c)!important;font-weight:700}.tbar button{font-weight:700}.tbar .mu{font-size:12px}body.tools .tbar .mu{display:none}
 body.tab.crtm:not(.tools) #code .tx,body.tab.crtm:not(.tools) #code .rvw,body.tab.crtm:not(.tools) #code .fxr,body.tab.crtm.novid:not(.tools) #code .vid,body.tab.crtm:not(.tools) #code .ban:not(.ok):not(.bad):not(.warn){display:none}
 .scc{display:flex;flex-direction:column;align-items:center;gap:1px;min-width:150px}.setw{display:flex;gap:8px;align-items:baseline;font-weight:700;font-size:15px}.setw small{font-size:11px;color:var(--mu);font-weight:400}
@@ -859,7 +906,7 @@ function crtPre(b, e) {
 function stampAt(p, ax) { const T = rally().T, y = T[T.length - 1]; if (y && y.p === p && !y.at) { y.at = ax.split(',').map(Number); save(); draw(); } }
 const tXY = (x, d, bottom) => bottom ? [1.5 + x, 11 + d] : [10.5 - x, 11 - d];
 let vertM = localStorage.getItem('vbvert') === '1';
-const APPV = '13.12.26 · 36', TC0 = { A: '#f5c518', B: '#ff8066' }, tc = (m, t) => (m && m.T[t].col) || TC0[t];
+const APPV = '14.12.26 · 39', TC0 = { A: '#f5c518', B: '#ff8066' }, tc = (m, t) => (m && m.T[t].col) || TC0[t];
 const pct = (X, Y) => vertM ? `left:${X / 12 * 100}%;top:${Y / 22 * 100}%` : `left:${(22 - Y) / 22 * 100}%;top:${X / 12 * 100}%`;
 // a rectangle on the court: lateral X0..X0+w, length Y0..Y0+h
 const rectS = (X0, Y0, w, h) => vertM ? `left:${X0 / 12 * 100}%;top:${Y0 / 22 * 100}%;width:${w / 12 * 100}%;height:${h / 22 * 100}%` : `left:${(22 - Y0 - h) / 22 * 100}%;top:${X0 / 12 * 100}%;width:${h / 22 * 100}%;height:${w / 12 * 100}%`;
@@ -1043,7 +1090,7 @@ function strip() {
 }
 // ---------- reports ----------
 const d = v => v || '.', sg = v => v > 0 ? '+' + v : v || '.', pc = (a, b) => b && a ? Math.round(a / b * 100) + '%' : b ? '.' : '.', key = p => p.id, skey = p => p.name.replace(/['’׳"\-\s]/g, '');
-const listOf = sc => sc === 'match' ? M().sets.map((_, i) => [M(), i]) : sc === 'season' ? DB.M.flatMap(m => ['A', 'B'].filter(t => m.T[t].name === M().T.A.name).slice(0, 1).flatMap(t => m.sets.map((_, i) => [m, i, t === 'B']))) : [[M(), +sc]];
+const listOf = sc => sc === 'match' ? M().sets.map((_, i) => [M(), i]) : sc === 'season' ? DB.M.filter(m => seasonOf(m) === seasonOf(M())).flatMap(m => ['A', 'B'].filter(t => m.T[t].name === M().T.A.name).slice(0, 1).flatMap(t => m.sets.map((_, i) => [m, i, t === 'B']))) : [[M(), +sc]];
 const rowCells = (r, f) => `<td class="l">${d(pts(r))}</td><td>${d(r.bp)}</td><td>${sg(wl(r))}</td><td class="l">${d(r.sT)}</td><td>${d(r.sE)}</td><td>${d(r.sP)}</td><td class="l">${d(r.rT)}</td><td>${d(r.rE)}</td><td>${pc(r.rPos, r.rT)}</td><td>${r.rExc ? '(' + pc(r.rExc, r.rT) + ')' : '.'}</td><td class="l">${d(r.aT)}</td><td>${d(r.aE)}</td><td>${d(r.aB)}</td><td>${d(r.aP)}</td><td>${pc(r.aP, r.aT)}</td><td class="l">${d(r.bP)}</td>`;
 function report(sc) {
   const m = M(), L = listOf(sc), c = collect(L, key), one = sc !== 'match', si = one ? +sc : -1, used = m.sets.map((s, i) => i).filter(i => setReady(m.sets[i]) && setLen(m.sets[i]) && (!one || i === si));
@@ -1077,13 +1124,13 @@ ${VIEW ? '' : `<div class="card noprint"><h2>בקרות</h2><div class="g2">${ac
 <div class="scroll"><div class="repw" style="zoom:${rz()}">${scope === 'season' ? seasonTbl() : scope === 'all' ? report('match') + act.map(i => report(String(i))).join('') : report(scope)}</div></div></div>`;
 }
 function dl(b, n) { const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = n; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); }
-function excel() {
+function excel(ret) {
   const m = M(), pr = (a, b) => ({ pct: b ? a / b : null }), H = ['קבוצה', 'מס', 'שם', 'נקודות', 'BP', 'W-L', 'הגשות', 'טעויות הגשה', 'אסים', 'קבלות', 'טעויות קבלה', 'קבלה חיובית', 'קבלה מצוינת', 'התקפות', 'טעויות התקפה', 'נחסמה', 'נקודות התקפה', 'אחוז הצלחה', 'יעילות', 'חסימות', 'הגנות', 'הגנות טובות', 'מסירות', 'מסירות טובות', 'טעויות אחרות'];
   const tab = sc => { const c = collect(listOf(sc), key), R = [H]; for (const t of ['A', 'B']) { const row = (n, x, r) => R.push([m.T[t].name, n, x, pts(r), r.bp, wl(r), r.sT, r.sE, r.sP, r.rT, r.rE, pr(r.rPos, r.rT), pr(r.rExc, r.rT), r.aT, r.aE, r.aB, r.aP, pr(r.aP, r.aT), pr(r.aP - r.aE - r.aB, r.aT), r.bP, r.dT, r.dG, r.eT, r.eG, r.oE]); m.T[t].P.filter(p => c[t].P[p.id]).sort((a, b) => a.no - b.no).forEach(p => row(p.no, p.name, c[t].P[p.id])); if (c[t].P._) row('', 'קבוצתי', c[t].P._); row('', 'סה"כ', c[t].tot); } return R; };
   const sh = [{ name: 'משחק', rows: tab('match') }]; m.sets.forEach((s, i) => { if (setReady(s) && setLen(s)) sh.push({ name: 'מערכה ' + (i + 1), rows: tab(String(i)) }); });
   const rt = [['קבוצה', 'מוסרת בעמדה', 'הגשות', 'נקודות בהגשה', 'קבלות', 'Side-out', 'הפרש']], c = collect(listOf('match'), key); for (const t of ['A', 'B']) for (const k of [1, 6, 5, 4, 3, 2]) { const r = c[t].rotS[k]; if (r) rt.push([m.T[t].name, k, r.s, r.sw, r.r, r.rw, c[t].diff[k]]); } sh.push({ name: 'רוטציות', rows: rt });
   sh.push({ name: 'נגיעות', filter: 1, rows: [['מערכה', 'נקודה', 'תוצאה א', 'תוצאה ב', 'מגישה', 'קבוצה', 'מס', 'שם', 'פעולה', 'דירוג', 'תיאור', 'סוג', 'מעמדה', 'יעד רוחב', 'יעד עומק', 'חוסמות', 'מוסרת בעמדה', 'שלב', 'וידאו', 'שנייה', 'זוכה בנקודה'], ...c.touches.map(z => [z.si + 1, z.i + 1, z.sc.A, z.sc.B, m.T[z.srv].name, m.T[z.tm].name, z.p ? z.p.no : '', z.p ? z.p.name : 'קבוצתי', SK[z.x.s], z.x.q, qn(z.x) || '', z.x.ty || '', z.x.z || '', z.x.to ? z.x.to[0] : '', z.x.to ? z.x.to[1] : '', z.x.bl ?? '', z.sIn || '', z.ph ? { pos: 'אחרי קבלה חיובית', neg: 'אחרי קבלה שלילית', dig: 'אחרי הגנה' }[z.ph] : '', z.x.v || '', z.x.t ?? '', m.T[z.R.w].name])] });
-  dl(xlsx(sh), `סטטיסטיקה ${m.T.A.name} - ${m.T.B.name} ${m.date}.xlsx`.replace(/["']/g, ''));
+  const xb = xlsx(sh), xn = `סטטיסטיקה ${m.T.A.name} - ${m.T.B.name} ${m.date}.xlsx`.replace(/["']/g, ''); if (ret) return { b: new Blob([xb], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' }), n: xn }; dl(xb, xn);
 }
 // ---------- analysis ----------
 const ZX = { 4: [.1, .12], 3: [.5, .12], 2: [.9, .12], 5: [.1, .5], 6: [.5, .5], 1: [.9, .5] }, RC = { '#': '#17a566', '=': '#e03145', '/': '#8a4be0' };
@@ -1150,6 +1197,7 @@ function mkFromIva(g) {
 function vidFor() { const m = M(); if (m.yt && location.protocol !== 'file:') { if (vname !== 'yt:' + m.yt) useVid('yt:' + m.yt); } else if (vname) { P.pause(); vname = ''; } }
 let newGen = 'f';
 function addMatch(m, yt) {
+  if (!m.g && DB.prof && DB.prof.g) m.g = DB.prof.g; if (!m.blank) for (const t of ['A', 'B']) { const R = (DB.teams || {})[m.T[t].name]; if (R && !m.fromSheet && (!R.auto || !m.T[t].P.length)) regToMatch(m.T[t].name, m.T[t]); }
   if (!m.g) m.g = /בנים|גברים|נערים/.test(m.comp || '') ? 'm' : newGen; newGen = 'f';
   const dup = DB.M.findIndex(x => x.date === m.date && x.T.A.name === m.T.A.name && x.T.B.name === m.T.B.name);
   if (dup >= 0 && !confirm('משחק עם אותן קבוצות ואותו תאריך כבר קיים. לפתוח עוד אחד?')) { DB.cur = dup; DB.si = DB.ri = 0; save(); return draw(); }
@@ -1394,6 +1442,25 @@ const ACT = {
   gdrv: () => gDlg(), glog: () => { document.querySelector('dialog[open]')?.close(); GD.tok = null; gRun(() => gAuth('select_account').then(() => 'מחובר לגוגל'), 'מתחבר לגוגל…'); },
   gsave: () => { document.querySelector('dialog[open]')?.close(); gRun(gSaveGame, 'שומר לדרייב…'); }, gbak: () => { document.querySelector('dialog[open]')?.close(); gRun(gBackup, 'שומר גיבוי לדרייב…'); },
   gopen: () => { document.querySelector('dialog[open]')?.close(); gOpenDlg(); },
+  gogame: () => { view = 'code'; },
+  shfile: () => { const i = document.createElement('input'); i.type = 'file'; i.accept = '.json,.txt,application/json'; i.onchange = () => { const f = i.files[0]; if (f) f.text().then(sheetLoad); }; i.click(); },
+  shpaste: () => dlg('<h2>ייבוא טופס משחק</h2><p class="mu">מדביקים כאן את הפלט של הסקיל "טופס משחק" (קובץ vbsheet-1).</p><textarea name="j" dir="ltr" rows="10" style="width:100%;font-family:ui-monospace,Menlo,monospace;font-size:12px"></textarea>', f => sheetLoad(f('j'))),
+  openm: x => { DB.cur = +x.v; DB.si = DB.ri = 0; undo = []; scope = AF.scope = 'match'; AF.p = ''; view = 'code'; save(); vidFor(); },
+  delm: x => { const i = +x.v, m = DB.M[i]; if (!m || !confirm(`למחוק את המשחק ${m.T.A.name} - ${m.T.B.name} (${dd(m.date)})? אי אפשר לבטל.`)) return; DB.M.splice(i, 1); if (!DB.M.length) DB.M.push(Object.assign(mkMatch(ourName() || 'הקבוצה שלנו', 'יריבה', new Date().toISOString().slice(0, 10)), { blank: 1 })); DB.cur = Math.min(DB.cur, DB.M.length - 1); if (DB.cur === i) DB.si = DB.ri = 0; save(); },
+  gres: x => { gres = x.v; }, seas: x => { DB.seas = DB.seas === x.v ? '' : x.v; save(); },
+  seasrep: x => { DB.seas = x.v; const g = gamesIn(x.v)[0]; if (g) DB.cur = g[1]; scope = 'season'; view = 'report'; save(); },
+  rep: x => { scope = x.v; view = 'report'; },
+  newfrom: x => { const [d, a, b, tm] = x.v.split('|'); addMatch(mkMatch(a, b, d, tm)); },
+  tsel: x => { teamSel = x.v; }, ttab: x => { teamTab = x.v; }, plh: x => { plK = x.v; plT = teamSel; view = 'pl'; }, tus: () => { DB.prof.team = teamSel; save(); },
+  tnew: () => dlg('<h2>קבוצה חדשה</h2><label>שם הקבוצה<br><input name="n" style="width:100%"></label>', f => { const n = f('n').trim(); if (!n) return; teamsReg()[n] = teamsReg()[n] || { P: [], auto: 0 }; teamSel = n; save(); }),
+  tdel: () => { if (!teamSel || !confirm(`למחוק את הקבוצה ${teamSel} מרשימת הקבוצות? המשחקים שלה נשארים.`)) return; delete DB.teams[teamSel]; teamSel = null; save(); },
+  tpadd: fm => { const T = teamsReg()[teamSel], no = fm.no.value.trim(), nm = fm.nm.value.trim(); if (!T || (!nm && !no)) return; if (no && !/^\d{1,2}$/.test(no)) { toast('מספר חולצה הוא 1-99', true); return; } if (no && T.P.some(p => p.on && p.no === +no)) { toast(`מספר ${no} כבר קיים`, true); return; } T.P.push({ name: nm || '#' + no, no: no ? +no : null, role: fm.role.value, on: 1 }); T.auto = 0; save(); draw(); const n2 = document.querySelector('.padd [name=no]'); if (n2) n2.focus(); },
+  tpdel: x => { const T = teamsReg()[teamSel]; T.P.splice(+x.v, 1); T.auto = 0; save(); },
+  tapply: () => { const m = M(), t = m.T.A.name === teamSel ? 'A' : 'B', n = regToMatch(teamSel, m.T[t]); save(); toast(`הסגל הוחל על המשחק הפתוח${n ? `, ${n} שחקניות נוספו` : ''}`); },
+  tiva: () => { const n = teamSel, u = (IVA[n] || {}).u; toast('מושך את הסגל מאתר האיגוד…', false, 0); ivaGet(`https://www.iva.org.il/team/?TeamId=${u}&cYear=27`).then(r => { if (!r.ok) throw 0; return r.text(); }).then(h => { const L = parseIVA(htmlLines(h).join('\n')), T = teamsReg()[n]; let a = 0, f = 0; L.forEach(([nm, no]) => { const p = T.P.find(p => skey(p) === skey({ name: nm })); if (p) { if (p.no == null && no != null) { p.no = no; f++; } } else { T.P.push({ name: nm, no, role: '', on: 1 }); a++; } }); T.auto = 0; save(); draw(); toast(`נקראו ${L.length} שחקניות: ${a} חדשות, ${f} מספרים הושלמו`); }).catch(() => toast(flash || 'לא הצלחתי למשוך את הסגל מהאתר', true, 8000)); },
+  wnew: () => { DB.prof.welcomed = 1; view = 'home'; save(); ACT.newm(); }, wgoogle: () => { DB.prof.welcomed = 1; view = 'account'; save(); ACT.glog(); }, wfile: () => { DB.prof.welcomed = 1; view = 'home'; save(); $('#fj').click(); }, wskip: () => { DB.prof.welcomed = 1; view = 'home'; save(); },
+  sumimg: () => { sumImg().catch(() => toast('לא הצלחתי ליצור את התמונה', true)); }, gsheet: () => gRun(gSheet, 'יוצר גיליון בדרייב…'),
+  wipe: () => { if (!confirm('למחוק את כל המשחקים והקבוצות מהמכשיר הזה? אי אפשר לבטל. (גיבוי בדרייב או בקובץ לא נמחק.)')) return; if (prompt('כדי לאשר, כתבו: מחיקה') !== 'מחיקה') return; localStorage.removeItem('vbstats1'); try { indexedDB.deleteDatabase('vbstats'); } catch (e) { } location.reload(); },
   autom: () => { autoOn = !autoOn; localStorage.setItem('vbauto', autoOn ? '1' : '0'); },
   fillm: () => { fillOn = !fillOn; localStorage.setItem('vbfill', fillOn ? '1' : '0'); fillArm(); },
   tools: () => { toolsOn = !toolsOn; document.body.classList.toggle('tools', toolsOn); },
@@ -1434,19 +1501,261 @@ function pointFx() { if (view !== 'code') { lastRi = null; return; } const s = S
     el.style.setProperty('--c', `var(--${w})`); el.innerHTML = `נקודה ל${E(m.T[w].name)} <b class="ltr">${(F => `<span style="color:${w === 'A' ? '#12161d' : '#12161d99'}">${F.a}</span> : <span style="color:${w === 'B' ? '#12161d' : '#12161d99'}">${F.b}</span>`)(setFlow(s, lastRi + 1))}</b>`; el.className = 'on'; clearTimeout(ptT); ptT = setTimeout(() => el.className = '', 1600); } }
   lastRi = DB.ri; lastSi = DB.si;
   let ft = $('#lastr'); const tx = DB.ri > 0 ? rallyWords(m, s, DB.ri - 1) : ''; if (!ft) { ft = document.createElement('div'); ft.id = 'lastr'; document.body.append(ft); } ft.innerHTML = tx; ft.hidden = !tx; }
+// ===== app shell: pages around the game (home, games, teams, seasons, reports, settings, account, welcome)
+const PAGES = ['pl', 'home', 'games', 'teams', 'seasons', 'out', 'settings', 'account', 'welcome', 'card', 'opp'];
+const PTITLE = { home: 'בית', games: 'משחקים', teams: 'קבוצות', seasons: 'עונות', out: 'דוחות ופלטים', settings: 'הגדרות', account: 'חשבון', welcome: '', card: 'כרטיס שחקנית', pl: 'היסטוריית שחקנית', opp: 'דוח מול יריבה' };
+const ICO = {
+  home: '<path d="M4 11.5 12 5l8 6.5V20h-5.5v-5h-5v5H4z"/>', court: '<rect x="3.5" y="6" width="17" height="12" rx="1.5"/><path d="M12 6v12M8 6v12M16 6v12"/>',
+  list: '<path d="M8 7h12M8 12h12M8 17h12"/><circle cx="4.5" cy="7" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="17" r="1"/>',
+  people: '<circle cx="9" cy="9" r="3"/><path d="M3.5 19c.6-3 2.8-4.5 5.5-4.5s4.9 1.5 5.5 4.5"/><circle cx="16.5" cy="8" r="2.3"/><path d="M15.5 13.2c2.6-.2 4.4 1.2 5 4"/>',
+  cal: '<rect x="4" y="5.5" width="16" height="14" rx="2"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/>', chart: '<path d="M5 19V11M10 19V6M15 19v-5M20 19V9"/>',
+  gear: '<circle cx="12" cy="12" r="3"/><path d="M12 3.5v2.3M12 18.2v2.3M3.5 12h2.3M18.2 12h2.3M6 6l1.6 1.6M16.4 16.4 18 18M6 18l1.6-1.6M16.4 7.6 18 6"/>',
+  user: '<circle cx="12" cy="9" r="3.5"/><path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5"/>'
+};
+const svgI = k => `<svg viewBox="0 0 24 24" aria-hidden="true" class="ico">${ICO[k]}</svg>`;
+DB.prof = DB.prof || {}; let teamSel = null, gq_ = '', gres = '', cardP = '', oppSel = '';
+const dd = d => (d || '').split('-').reverse().join('.');
+const seasonOf = m => m.season || (d => { const y = +d.slice(0, 4), mo = +d.slice(5, 7), s = mo >= 8 ? y : y - 1; return `${String(s).slice(2)}/${String(s + 1).slice(2)}`; })(m.date || new Date().toISOString().slice(0, 10));
+const seasons = () => [...new Set(DB.M.map(seasonOf))].sort().reverse();
+const gamesIn = s => DB.M.map((m, i) => [m, i]).filter(([m]) => !s || seasonOf(m) === s).sort((a, b) => (b[0].date || '').localeCompare(a[0].date || ''));
+const ourName = () => DB.prof.team || (DB.M[0] && DB.M[0].T.A.name) || '';
+const usSide = m => m.T.B.name === ourName() && m.T.A.name !== ourName() ? 'B' : 'A';
+function mRes(m) { let a = 0, b = 0; const S = m.sets.map((s, i) => setSc(s, i)); S.forEach(z => { if (z.w === 'A') a++; else if (z.w === 'B') b++; }); return { a, b, S, any: S.some(z => z.a || z.b) }; }
+const myRes = m => { const r = mRes(m), u = usSide(m); return { ...r, my: u === 'A' ? r.a : r.b, th: u === 'A' ? r.b : r.a, u, o: u === 'A' ? 'B' : 'A' }; };
+const coded = m => m.sets.reduce((a, s) => a + s.R.filter(x => x && x.T && x.T.length).length, 0);
+const seasonList = ms => ms.flatMap(m => m.sets.map((_, i) => [m, i, usSide(m) === 'B']));
+const pctS = (a, b) => b ? Math.round(a / b * 100) + '%' : '–';
+
+function sideNav() {
+  const m = M(), inGame = !PAGES.includes(view), it = (v, ic, l, cls = '', sub = '') => `<button class="nv ${cls} ${(v === 'game' ? inGame : view === v || (v === 'out' && (view === 'card' || view === 'opp'))) ? 'on' : ''}" data-a="${v === 'game' ? 'gogame' : 'view'}" data-v="${v}" ${(v === 'game' ? inGame : view === v) ? 'aria-current="page"' : ''}>${svgI(ic)}<span class="nl">${l}${sub}</span></button>`;
+  return `<div class="brand"><b>${E(DB.prof.club || 'סטטיסטיקת כדורעף')}</b><select data-prof="team" aria-label="הקבוצה המוצגת">${Object.keys(teamsReg()).sort((a, b) => a.localeCompare(b, 'he')).map(n => `<option ${n === ourName() ? 'selected' : ''}>${E(n)}</option>`).join('')}</select><select data-season aria-label="עונה"><option value="">כל העונות</option>${seasons().map(x => `<option value="${x}" ${x === DB.seas ? 'selected' : ''}>עונה ${x}</option>`).join('')}</select></div>
+${it('home', 'home', 'בית')}${it('game', 'court', 'המשחק', '', `<small class="gsub">${E(m.T.A.name)} - ${E(m.T.B.name)}</small>`)}${it('games', 'list', 'משחקים')}${it('teams', 'people', 'קבוצות', 'nx')}${it('seasons', 'cal', 'עונות', 'nx')}${it('out', 'chart', 'דוחות')}<span class="nsp"></span>${it('settings', 'gear', 'הגדרות')}${it('account', 'user', 'חשבון', 'nx')}`;
+}
+const pageHead = () => `<div class="hb ph"><h1>${PTITLE[view] || ''}</h1>${DB.seas && view !== 'welcome' ? `<span class="chip">עונה ${DB.seas}</span>` : ''}<span class="sp"></span><button class="pri" data-a="newm">+ משחק חדש</button><span class="svd ${saveErr ? 'bad' : ''}" title="${saveErr ? 'השמירה נכשלה' : 'כל השינויים נשמרו במכשיר'}">${saveErr ? 'לא נשמר' : 'נשמר'}</span></div>`;
+
+function gCard(m, i, big, tn) {
+  const r = tn ? (q => ({ ...q, u: sideOf(m, tn), o: sideOf(m, tn) === 'A' ? 'B' : 'A', my: sideOf(m, tn) === 'A' ? q.a : q.b, th: sideOf(m, tn) === 'A' ? q.b : q.a }))(mRes(m)) : myRes(m), n = coded(m), st = !r.any ? 'nr' : r.my > r.th ? 'win' : 'loss';
+  return `<div class="gcard ${st} ${big ? 'big' : ''}"><button class="gmain" data-a="openm" data-v="${i}" aria-label="פתיחת המשחק מול ${E(m.T[r.o].name)}">
+<span class="gd">${dd(m.date)}${m.time ? ' · ' + E(m.time) : ''}</span>
+<span class="gsb"><span class="tn" style="--c:${tc(m, r.u)}">${E(m.T[r.u].name)}</span><b class="ltr">${r.any ? `${r.my}<i>:</i>${r.th}` : '<i>–</i>'}</b><span class="tn" style="--c:${tc(m, r.o)}">${E(m.T[r.o].name)}</span></span>
+<span class="gsets ltr">${r.S.filter(z => z.a || z.b).map(z => { const a = r.u === 'A' ? z.a : z.b, b = r.u === 'A' ? z.b : z.a; return `<span class="${a > b ? 'swn' : ''}">${a}-${b}</span>`; }).join('')}</span>
+<span class="badges">${st === 'win' ? '<i class="bd ok">ניצחון</i>' : st === 'loss' ? '<i class="bd bad">הפסד</i>' : '<i class="bd">טרם שוחק</i>'}${n ? `<i class="bd">${n} נקודות מסומנות</i>` : r.any ? '<i class="bd">תוצאה בלבד</i>' : ''}${m.yt || m.vid ? '<i class="bd">וידאו</i>' : ''}</span></button>
+${big ? '' : `<button class="gx" data-a="delm" data-v="${i}" title="מחיקת המשחק" aria-label="מחיקת המשחק">✕</button>`}</div>`;
+}
+
+function homeView() {
+  const us = ourName(), today = new Date().toISOString().slice(0, 10), L = gamesIn(DB.seas), done = L.filter(([m]) => mRes(m).any), W = done.filter(([m]) => { const r = myRes(m); return r.my > r.th; }).length;
+  const nx = (typeof GAMES !== 'undefined' ? GAMES : []).filter(g => g[0] >= today && (g[2] === us || g[3] === us)).sort((a, b) => a[0].localeCompare(b[0]))[0];
+  let sw = 0, sl = 0, pw = 0, pl_ = 0; done.forEach(([m]) => { const r = myRes(m); sw += r.my; sl += r.th; r.S.forEach(z => { pw += r.u === 'A' ? z.a : z.b; pl_ += r.u === 'A' ? z.b : z.a; }); });
+  let so = '–', bp = '–'; try { const c = collect(seasonList(L.map(x => x[0])), skey), R = Object.values(c.A.rotS); const a = R.reduce((s, x) => [s[0] + x.rw, s[1] + x.r, s[2] + x.sw, s[3] + x.s], [0, 0, 0, 0]); so = pctS(a[0], a[1]); bp = pctS(a[2], a[3]); } catch (e) { }
+  const cur = M(), ci = DB.cur, st = (n, l, h) => `<div class="stat"><b>${n}</b><span>${l}</span>${h ? `<small>${h}</small>` : ''}</div>`;
+  return `<div class="page home">
+<section class="hero"><div><p class="mu">${E(DB.prof.club || '')}${DB.prof.club ? ' · ' : ''}${DB.seas ? 'עונה ' + DB.seas : 'כל העונות'}</p><h2>${E(us || 'הקבוצה שלי')}</h2></div>
+<div class="qa"><button class="pri" data-a="gogame">המשך סימון</button><button data-a="newm">משחק חדש</button><button data-a="gopen">פתיחה מהדרייב</button><button data-a="shfile">ייבוא טופס משחק</button></div></section>
+<div class="hgrid"><section class="card"><h3>המשחק הפתוח</h3>${gCard(cur, ci, 1)}</section>
+<section class="card"><h3>המשחק הבא</h3>${nx ? `<div class="next"><b>${dd(nx[0])}${nx[1] ? ' · ' + E(nx[1]) : ''}</b><span>${E(nx[2])} - ${E(nx[3])}</span><span class="mu">${nx[2] === us ? 'משחק בית' : 'משחק חוץ'}</span><button data-a="newfrom" data-v="${E(nx[0])}|${E(nx[2])}|${E(nx[3])}|${E(nx[1] || '')}">פתיחת המשחק עכשיו</button></div>` : '<p class="mu">אין משחק קרוב בלוח. אפשר לפתוח משחק חדש ידנית.</p>'}</section></div>
+<section class="card"><h3>העונה במספרים</h3><div class="stats">${st(done.length, 'משחקים')}${st(`${W}-${done.length - W}`, 'ניצחונות-הפסדים')}${st(`${sw}:${sl}`, 'מערכות')}${st(pctS(pw, pw + pl_), 'נקודות שזכינו', `${pw} מתוך ${pw + pl_}`)}${st(so, 'Side-out', 'זכייה בנקודה בקבלה')}${st(bp, 'Break point', 'זכייה בנקודה בהגשה')}</div></section>
+<section class="card"><div class="row" style="justify-content:space-between"><h3 style="margin:0">משחקים אחרונים</h3><button class="lnk" data-a="view" data-v="games">כל המשחקים</button></div><div class="glist">${L.slice(0, 4).map(([m, i]) => gCard(m, i)).join('') || '<p class="mu">עוד אין משחקים.</p>'}</div></section>
+<div class="hgrid"><button class="tile" data-a="view" data-v="teams">${svgI('people')}<b>קבוצות וסגלים</b><span>${Object.keys(teamsReg()).length} קבוצות</span></button><button class="tile" data-a="view" data-v="out">${svgI('chart')}<b>דוחות ופלטים</b><span>דוח משחק, כרטיס שחקנית, יריבה, עונה</span></button></div></div>`;
+}
+
+function gamesView() {
+  const q = gq_.trim(), L = gamesIn(DB.seas).filter(([m]) => { const r = myRes(m); if (q && !(m.T.A.name + ' ' + m.T.B.name + ' ' + dd(m.date)).includes(q)) return false; if (gres === 'w') return r.any && r.my > r.th; if (gres === 'l') return r.any && r.my < r.th; if (gres === 'n') return !coded(m); return true; });
+  const fb = (v, l) => `<button class="${gres === v ? 'on' : ''}" data-a="gres" data-v="${v}">${l}</button>`;
+  const by = {}; L.forEach(x => { const k = (x[0].date || '').slice(0, 7); (by[k] = by[k] || []).push(x); });
+  const MON = ['ינואר', 'פברואר', 'מרץ', 'אפריל', 'מאי', 'יוני', 'יולי', 'אוגוסט', 'ספטמבר', 'אוקטובר', 'נובמבר', 'דצמבר'];
+  return `<div class="page"><div class="card filt"><input type="search" data-gq value="${E(q)}" placeholder="חיפוש לפי קבוצה או תאריך" aria-label="חיפוש משחקים"><nav class="seg">${fb('', 'הכול')}${fb('w', 'ניצחונות')}${fb('l', 'הפסדים')}${fb('n', 'בלי סימון')}</nav><span class="mu">${L.length} משחקים</span><button data-a="shfile">ייבוא טופס משחק…</button><button data-a="shpaste">הדבקת טופס</button></div>
+${Object.keys(by).map(k => `<h3 class="mh">${MON[+k.slice(5, 7) - 1] || ''} ${k.slice(0, 4)}</h3><div class="glist">${by[k].map(([m, i]) => gCard(m, i)).join('')}</div>`).join('') || `<div class="card empty"><p>אין משחקים שמתאימים לסינון.</p><button class="pri" data-a="newm">משחק חדש</button></div>`}</div>`;
+}
+
+// ---- teams registry: rosters kept between games; filled from the games until edited here
+function teamsReg() { DB.teams = DB.teams || {};
+  for (const m of [...DB.M].sort((a, b) => (a.date || '').localeCompare(b.date || ''))) for (const t of ['A', 'B']) { const T = m.T[t]; if (!T.name || T.name === 'יריבה' || m.blank) continue; const R = DB.teams[T.name] || (DB.teams[T.name] = { auto: 1 });
+    if (R.auto) Object.assign(R, { P: T.P.map(p => ({ name: p.name, no: p.no ?? null, role: p.role || '', on: p.on ? 1 : 0 })), coach: T.coach || '', staff: { ...(T.staff || {}) }, col: T.col || R.col }); }
+  return DB.teams; }
+function regToMatch(name, T) { const R = (DB.teams || {})[name]; if (!R || !R.P || !R.P.length) return 0; let n = 0;
+  R.P.forEach((q, i) => { const p = T.P.find(p => skey(p) === skey(q)); if (p) Object.assign(p, { no: q.no, role: q.role, on: q.on }); else { T.P.push({ id: 'r' + Date.now().toString(36) + i, name: q.name, site: null, no: q.no, role: q.role, on: q.on }); n++; } });
+  T.coach = R.coach || T.coach; T.staff = { ...(T.staff || {}), ...(R.staff || {}) }; if (R.col) T.col = R.col; return n; }
+function teamsView() {
+  const R = teamsReg(), names = Object.keys(R).sort((a, b) => (b === ourName()) - (a === ourName()) || a.localeCompare(b, 'he')), cnt = n => DB.M.filter(m => m.T.A.name === n || m.T.B.name === n).length;
+  if (!teamSel || !R[teamSel]) teamSel = names[0];
+  const T = R[teamSel] || { P: [] }, isUs = teamSel === ourName(), inCur = M().T.A.name === teamSel || M().T.B.name === teamSel;
+  return ((h => h.includes('<!--CUT-->') ? h.split('<!--CUT-->')[0] + '</section></div>' : h))(`<div class="page split"><aside class="card tlist"><div class="row" style="justify-content:space-between"><h3 style="margin:0">קבוצות</h3><button data-a="tnew">+ חדשה</button></div>
+${names.map(n => `<button class="trow ${n === teamSel ? 'on' : ''}" data-a="tsel" data-v="${E(n)}"><span class="dot" style="background:${E(R[n].col || '#8a94a6')}"></span><span class="tn2">${E(n)}${n === ourName() ? ' <small class="mu">· שלנו</small>' : ''}</span><small class="mu">${(R[n].P || []).filter(p => p.on).length} שחקניות · ${cnt(n)} משחקים</small></button>`).join('')}</aside>
+<section class="card"><div class="row"><h2 style="margin:0;flex:1"><span class="dot" style="background:${E(T.col || '#8a94a6')}"></span> ${E(teamSel || '')}</h2><label class="mu" style="display:flex;gap:4px;align-items:center">צבע <input type="color" data-tcolr value="${E(T.col || '#8a94a6')}" style="width:38px;height:28px;padding:0;border:0;background:none"></label>${isUs ? '<span class="chip">הקבוצה שלנו</span>' : `<button data-a="tus">זו הקבוצה שלנו</button>`}</div>
+<nav class="seg" style="margin:8px 0">${[['roster', 'סגל'], ['stats', 'סטטיסטיקה'], ['games', 'משחקים (' + tGames(teamSel, DB.seas).length + ')']].map(([k, l]) => `<button class="${teamTab === k ? 'on' : ''}" data-a="ttab" data-v="${k}">${l}</button>`).join('')}</nav>${teamTab === 'stats' ? teamStats(teamSel) + '<!--CUT-->' : teamTab === 'games' ? teamGamesTab(teamSel) + '<!--CUT-->' : ''}<p class="mu">הסגל נשמר בין משחקים. משחק חדש מול הקבוצה הזו נפתח עם המספרים והתפקידים שכאן.${T.auto ? ' כרגע הוא מתעדכן אוטומטית מהמשחק האחרון; עריכה כאן קובעת אותו.' : ''}</p>
+<div class="scroll"><table class="t"><tr><th>מס׳</th><th>שם</th><th>תפקיד</th><th>פעילה</th><th></th></tr>${(T.P || []).map((p, i) => `<tr style="${p.on ? '' : 'opacity:.5'}"><td><input class="no" inputmode="numeric" data-tr="no" data-i="${i}" value="${p.no ?? ''}" aria-label="מספר"></td><td><input data-tr="name" data-i="${i}" value="${E(p.name)}" aria-label="שם"></td><td><select data-tr="role" data-i="${i}" aria-label="תפקיד">${Object.entries(ROLES).map(([k, v]) => `<option value="${k}" ${k === (p.role || '') ? 'selected' : ''}>${v}</option>`).join('')}</select></td><td><input type="checkbox" data-tr="on" data-i="${i}" ${p.on ? 'checked' : ''} aria-label="פעילה"></td><td><button class="sm" data-a="tpdel" data-v="${i}" aria-label="מחיקה">✕</button></td></tr>`).join('')}</table></div>
+<form class="row padd" onsubmit="event.preventDefault();ACT.tpadd(this)"><input name="no" inputmode="numeric" placeholder="מס׳" aria-label="מספר" style="width:4.5em"><input name="nm" placeholder="שם השחקנית" aria-label="שם" style="flex:1;min-width:8em"><select name="role" aria-label="תפקיד">${Object.entries(ROLES).map(([k, v]) => `<option value="${k}">${v}</option>`).join('')}</select><button class="pri">+ הוספה</button></form>
+<h3>צוות ספסל</h3><div class="stg"><label>מאמן/ת ראשי/ת<input data-tst="coach" value="${E(T.coach || '')}"></label>${STAFF.map(([k, l]) => `<label>${l}<input data-tst="${k}" value="${E((T.staff || {})[k] || '')}" placeholder="-"></label>`).join('')}</div>
+<div class="row" style="margin-top:10px">${IVA[teamSel] ? '<button data-a="tiva">משיכת הסגל מאתר האיגוד</button>' : ''}${inCur ? '<button data-a="tapply">החלה על המשחק הפתוח</button>' : ''}<button data-a="tdel" class="dng">מחיקת הקבוצה</button></div></section></div>`);
+}
+
+function seasonsView() {
+  const S = seasons();
+  return `<div class="page"><p class="mu">עונה נקבעת לפי תאריך המשחק: מאוגוסט עד יולי. בוחרים עונה בסרגל הצד כדי לסנן את כל האפליקציה.</p><div class="glist">${S.map(s => { const L = gamesIn(s), d = L.filter(([m]) => mRes(m).any), w = d.filter(([m]) => { const r = myRes(m); return r.my > r.th; }).length, c = L.reduce((a, [m]) => a + coded(m), 0);
+  return `<div class="card season ${s === DB.seas ? 'on' : ''}"><div><h2 style="margin:0">עונה ${s}</h2><p class="mu" style="margin:4px 0 0">${L.length} משחקים · ${w}-${d.length - w} · ${c} נקודות מסומנות</p></div><div class="row"><button data-a="seas" data-v="${s}">${s === DB.seas ? 'מוצגת' : 'הצגה'}</button><button data-a="seasrep" data-v="${s}">דוח עונתי</button></div></div>`; }).join('') || '<p class="mu">אין עדיין משחקים.</p>'}</div></div>`;
+}
+
+const SW = (on, a, extra = '') => `<button class="sw ${on ? 'on' : ''}" role="switch" aria-checked="${!!on}" data-a="${a}" ${extra}><i></i></button>`;
+const srow = (t, d, ctl) => `<div class="srow"><div><b>${t}</b>${d ? `<small>${d}</small>` : ''}</div>${ctl}</div>`;
+function settingsView() {
+  return `<div class="page narrow">
+<section class="card"><h3>סימון</h3>${srow('מצב טאבלט', 'כפתורים גדולים, כלים מתקפלים, המגרש ממלא את המסך', SW(tabM, 'tabm'))}${srow('המשך אוטומטי', 'נקודה שהסתיימה עוברת לבאה אחרי 3 שניות', SW(autoOn, 'autom'))}${srow('מצב מילוי', 'התפריטים נעלמים אחרי 4 שניות', SW(fillOn, 'fillm'))}${srow('התאמת המגרש למסך', 'מקטין את המגרש כך שהכול נכנס בלי גלילה', SW(czFit, 'cz', 'data-d="0"'))}${srow('מבט ממצלמה בקצה המגרש', 'המגרש לאורך, כמו בצילום מאחורי הקו', SW(vertM, 'vert'))}${srow('הזנה: שחקנית ואז פעולה', 'במקום פעולה ואז שחקנית', SW(seqM, 'seqm'))}</section>
+<section class="card"><h3>משחקים חדשים</h3>${srow('ניסוח', 'נשים או גברים, למשחקים שנפתחים מעכשיו', `<select data-prof="g"><option value="f" ${DB.prof.g !== 'm' ? 'selected' : ''}>נשים</option><option value="m" ${DB.prof.g === 'm' ? 'selected' : ''}>גברים</option></select>`)}${srow('הקבוצה שלנו', 'מוצגת ראשונה, והעונה והדוחות מחושבים לפיה', `<select data-prof="team">${Object.keys(teamsReg()).map(n => `<option ${n === ourName() ? 'selected' : ''}>${E(n)}</option>`).join('')}</select>`)}</section>
+<section class="card"><h3>נתונים וגיבוי</h3>${srow('גוגל דרייב', GD.who ? 'מחובר: ' + E(GD.who) : 'לא מחובר', '<button data-a="gdrv">ניהול…</button>')}${srow('גיבוי לקובץ', DB.M.length + ' משחקים במכשיר', '<button data-a="bak">הורדה</button>')}${srow('שחזור מקובץ', 'גיבוי מלא או קובץ משחק', '<button data-a="imp">בחירת קובץ…</button>')}
+${srow('שרת משיכה מהאיגוד', 'כתובת ה-Apps Script שמושך נתונים מ-iva.org.il', `<input data-lset="vbproxy" dir="ltr" value="${E(localStorage.getItem('vbproxy') || '')}" placeholder="https://script.google.com/…/exec" style="width:min(320px,50vw)">`)}</section>
+<section class="card"><h3>אזור מסוכן</h3>${srow('מחיקת כל הנתונים במכשיר', 'כל המשחקים והקבוצות נמחקים מהמכשיר הזה. כדאי להוריד גיבוי קודם.', '<button class="dng" data-a="wipe">מחיקה…</button>')}</section>
+<p class="mu" style="text-align:center">גרסה ${APPV}</p></div>`;
+}
+function accountView() {
+  return `<div class="page narrow"><section class="card acc"><div class="av">${E((GD.who || DB.prof.club || '?').slice(0, 1).toUpperCase())}</div><div style="flex:1"><h2 style="margin:0">${GD.who ? E(GD.who) : 'לא מחובר'}</h2><p class="mu" style="margin:4px 0 0">${GD.who ? 'הקבצים נשמרים בתיקייה "' + GD.root + '" בדרייב.' : 'התחברות עם גוגל מאפשרת שמירה וגיבוי לדרייב. האפליקציה עובדת גם בלי.'}</p></div><button class="${GD.who ? '' : 'pri'}" data-a="glog">${GD.who ? 'החלפת חשבון' : 'התחברות עם גוגל'}</button></section>
+<section class="card"><h3>פרופיל</h3>${srow('שם המועדון', '', `<input data-prof="club" value="${E(DB.prof.club || '')}" placeholder="למשל מכבי תל אביב כדורעף">`)}${srow('שם המסמן/ת', 'מופיע בדוחות', `<input data-prof="who" value="${E(DB.prof.who || '')}" placeholder="שם">`)}${srow('הקבוצה שלנו', '', `<select data-prof="team">${Object.keys(teamsReg()).map(n => `<option ${n === ourName() ? 'selected' : ''}>${E(n)}</option>`).join('')}</select>`)}</section>
+<section class="card"><h3>הדרייב</h3><div class="row"><button data-a="gsave">שמירת המשחק הפתוח</button><button data-a="gbak">גיבוי מלא</button><button data-a="gopen">פתיחת משחק מהדרייב…</button></div></section>
+<p style="text-align:center"><button class="lnk" data-a="view" data-v="welcome">הצגת מסך הפתיחה</button></p></div>`;
+}
+function welcomeView() {
+  return `<div class="welcome"><div class="wcourt" aria-hidden="true"><i></i><i></i><i></i></div><h1>סטטיסטיקת כדורעף</h1><p>מסמנים כל נקודה בזמן המשחק, ומקבלים דוח משחק, מפות התקפה והגשה, כרטיס לכל שחקנית ודוח עונתי.</p>
+<div class="wact"><button class="pri" data-a="wnew">משחק חדש</button><button data-a="wgoogle">התחברות עם גוגל</button><button data-a="wfile">פתיחת קובץ משחק או גיבוי</button></div>
+<button class="lnk" data-a="wskip">לדלג ולהסתכל</button><p class="mu small">הנתונים נשמרים במכשיר. התחברות לגוגל רק מוסיפה שמירה לדרייב.</p></div>`;
+}
+
+// ---- outputs
+function outView() {
+  const m = M(), o = (t, d, btns, ic) => `<div class="card out">${svgI(ic)}<div><h3>${t}</h3><p class="mu">${d}</p><div class="row">${btns}</div></div></div>`;
+  return `<div class="page"><p class="mu">המשחק הפתוח: <b>${E(m.T.A.name)} - ${E(m.T.B.name)}</b>, ${dd(m.date)}. <button class="lnk" data-a="view" data-v="games">החלפת משחק</button></p><div class="ogrid">
+${o('דוח משחק', 'טבלת שחקניות לפי הגשה, קבלה, התקפה וחסימה, תוצאות המערכות, וניתוח לפי סיבובים (Side-out ו-Break point בכל רוטציה).', '<button class="pri" data-a="rep" data-v="match">פתיחה</button><button data-a="rep" data-v="all">כל המערכות להדפסה</button>', 'chart')}
+${o('כרטיס שחקנית', 'שחקנית אחת: המשחק הזה, העונה כולה, ומגמה ממשחק למשחק.', '<button class="pri" data-a="view" data-v="card">פתיחה</button>', 'user')}
+${o('מפות התקפה והגשה', 'לאן כל שחקנית תוקפת ומגישה, לפי סוג, סיבוב ותוצאה, עם קטעי וידאו.', '<button class="pri" data-a="view" data-v="an">פתיחה</button>', 'court')}
+${o('דוח מול יריבה', 'כל המשחקים מול קבוצה אחת: תוצאות, השחקניות הבולטות שלהן, ובאילו סיבובים הן חזקות.', '<button class="pri" data-a="view" data-v="opp">פתיחה</button>', 'people')}
+${o('דוח עונתי', 'כל המשחקים בעונה: סיכום לכל שחקנית.', '<button class="pri" data-a="rep" data-v="season">פתיחה</button>', 'cal')}
+${o('תמונת סיכום', 'תמונה מוכנה לשיתוף בוואטסאפ: תוצאה, מערכות ושלוש הבולטות מכל קבוצה.', '<button class="pri" data-a="sumimg">יצירה</button>', 'chart')}
+${o('אקסל', 'כל הנתונים בגיליונות: משחק, מערכות, סיבובים וכל הנגיעות.', '<button data-a="xlsx">הורדה</button>', 'list')}
+${o('Google Sheets', 'אותו קובץ, נפתח כגיליון בדרייב בתיקיית האפליקציה.', '<button data-a="gsheet">יצירה בדרייב</button>', 'list')}
+${o('היילייטים וצופים', 'אוסף קטעים לשיתוף, וקישור לצפייה בלבד בנתוני המשחק.', '<button data-a="view" data-v="hl">היילייטים</button><button data-a="share">קישור לצופים</button>', 'court')}</div></div>`;
+}
+const statRow = (r, l) => `<tr><td class="nm">${l}</td><td>${pts(r)}</td><td>${r.sT}</td><td>${r.sP}</td><td>${r.sE}</td><td>${r.rT}</td><td>${pctS(r.rPos, r.rT)}</td><td>${r.rE}</td><td>${r.aT}</td><td>${r.aP}</td><td>${pctS(r.aP, r.aT)}</td><td>${r.aE + r.aB}</td><td>${r.bP}</td></tr>`;
+const statHead = `<tr><th></th><th>נק׳</th><th>הגשות</th><th>אסים</th><th>טעויות</th><th>קבלות</th><th>חיובית</th><th>טעויות</th><th>התקפות</th><th>נק׳</th><th>%</th><th>טעויות/נחסמה</th><th>חסימות</th></tr>`;
+function cardView() {
+  const m = M(), u = usSide(m), P = m.T[u].P.filter(p => p.on && p.role !== 'L' || p.role === 'L' && p.on).sort((a, b) => (a.no ?? 99) - (b.no ?? 99));
+  if (!cardP || !P.some(p => p.id === cardP)) cardP = (P[0] || {}).id || '';
+  const p = pl(m, cardP); if (!p) return '<div class="page"><p class="mu">אין שחקניות בקבוצה.</p></div>';
+  const g = collect(listOf('match'), key)[u].P[p.id] || F0(), sk = skey(p), ms = gamesIn(seasonOf(m)).map(x => x[0]).reverse(), se = collect(seasonList(ms), skey).A.P[sk] || F0();
+  const tr = ms.map(mm => { const c = collect(seasonList([mm]), skey).A.P[sk]; return [mm, c ? pts(c) : null, c]; }).filter(x => x[1] != null), mx = Math.max(1, ...tr.map(x => x[1]));
+  return `<div class="page"><div class="card row"><label class="fl"><span class="mu">שחקנית</span><select data-cardp>${P.map(x => `<option value="${x.id}" ${x.id === cardP ? 'selected' : ''}>${num(x)} ${E(x.name)}</option>`).join('')}</select></label><button class="noprint" data-a="print">הדפסה / PDF</button></div>
+<article class="card pcard"><div class="pch"><span class="pno" style="--c:${tc(m, u)}">${p.no ?? '–'}</span><div><h2 style="margin:0">${E(p.name)}</h2><p class="mu" style="margin:2px 0">${E(m.T[u].name)} · ${ROLES[p.role] || 'שחקנית'} · עונה ${seasonOf(m)}</p></div></div>
+<div class="stats">${[['נקודות במשחק', pts(g)], ['נקודות בעונה', pts(se)], ['ממוצע למשחק', tr.length ? (tr.reduce((a, x) => a + x[1], 0) / tr.length).toFixed(1) : '–'], ['התקפה בעונה', pctS(se.aP, se.aT)], ['קבלה חיובית', pctS(se.rPos, se.rT)], ['אסים בעונה', se.sP]].map(([l, n]) => `<div class="stat"><b>${n}</b><span>${l}</span></div>`).join('')}</div>
+<div class="scroll"><table class="t ctab">${statHead}${statRow(g, 'המשחק הזה')}${statRow(se, 'כל העונה')}</table></div>
+<h3>נקודות ממשחק למשחק</h3>${tr.length ? `<div class="trend">${tr.map(([mm, v]) => `<div class="tb" title="${dd(mm.date)} מול ${E(mm.T[usSide(mm) === 'A' ? 'B' : 'A'].name)}: ${v}"><span style="height:${Math.round(v / mx * 100)}%"><b>${v}</b></span><small>${dd(mm.date).slice(0, 5)}</small></div>`).join('')}</div>` : '<p class="mu">עוד אין משחקים מסומנים בעונה הזו.</p>'}</article></div>`;
+}
+function oppView() {
+  const us = ourName(), opps = [...new Set(gamesIn(DB.seas).map(([m]) => m.T[usSide(m) === 'A' ? 'B' : 'A'].name))].filter(n => n && n !== 'יריבה');
+  if (!oppSel || !opps.includes(oppSel)) oppSel = opps[0] || '';
+  const L = gamesIn(DB.seas).filter(([m]) => m.T.A.name === oppSel || m.T.B.name === oppSel), ms = L.map(x => x[0]), c = collect(seasonList(ms), skey), N = {};
+  ms.forEach(m => ['A', 'B'].forEach(t => m.T[t].P.forEach(p => N[skey(p)] = num(p) + ' ' + p.name)));
+  const top = (g, n) => Object.entries(g.P).sort((a, b) => pts(b[1]) - pts(a[1])).slice(0, n);
+  const rot = g => [1, 6, 5, 4, 3, 2].map(k => { const r = g.rotS[k] || { s: 0, sw: 0, r: 0, rw: 0 }; return `<tr><td>מוסרת בעמדה ${k}</td><td>${pctS(r.rw, r.r)} <small class="mu">(${r.rw}/${r.r})</small></td><td>${pctS(r.sw, r.s)} <small class="mu">(${r.sw}/${r.s})</small></td></tr>`; }).join('');
+  return `<div class="page"><div class="card row"><label class="fl"><span class="mu">יריבה</span><select data-opp>${opps.map(n => `<option ${n === oppSel ? 'selected' : ''}>${E(n)}</option>`).join('')}</select></label><span class="mu">${L.length} משחקים מול ${E(oppSel)}</span><button class="noprint" data-a="print">הדפסה / PDF</button></div>
+<div class="glist">${L.map(([m, i]) => gCard(m, i)).join('')}</div>
+${c.det ? `<div class="hgrid"><section class="card"><h3>הבולטות שלהן</h3><div class="scroll"><table class="t">${statHead}${top(c.B, 6).map(([k, r]) => statRow(r, E(N[k] || k))).join('')}${statRow(c.B.tot, '<b>כל הקבוצה</b>')}</table></div></section>
+<section class="card"><h3>שלנו מולן</h3><div class="scroll"><table class="t">${statHead}${top(c.A, 6).map(([k, r]) => statRow(r, E(N[k] || k))).join('')}${statRow(c.A.tot, '<b>כל הקבוצה</b>')}</table></div></section></div>
+<div class="hgrid"><section class="card"><h3>הסיבובים שלהן</h3><table class="t"><tr><th></th><th>Side-out</th><th>Break point</th></tr>${rot(c.B)}</table></section><section class="card"><h3>הסיבובים שלנו מולן</h3><table class="t"><tr><th></th><th>Side-out</th><th>Break point</th></tr>${rot(c.A)}</table></section></div>` : '<p class="mu">אין עדיין נקודות מסומנות במשחקים מול הקבוצה הזו, רק תוצאות.</p>'}</div>`;
+}
+async function sumImg() {
+  const m = M(), r = mRes(m), c = collect(listOf('match'), key), W = 1080, H = 1350, cv = document.createElement('canvas'); cv.width = W; cv.height = H; const x = cv.getContext('2d');
+  x.fillStyle = '#12161d'; x.fillRect(0, 0, W, H); x.direction = 'rtl'; x.textAlign = 'center'; const F = (s, w = 700) => x.font = `${w} ${s}px system-ui,-apple-system,"Segoe UI",Arial,sans-serif`;
+  x.fillStyle = '#9fadc0'; F(34, 500); x.fillText(`${dd(m.date)}${m.comp ? ' · ' + m.comp : ''}`, W / 2, 110);
+  [['A', W * .75], ['B', W * .25]].forEach(([t, cx]) => { x.fillStyle = tc(m, t); F(54); const nm = m.T[t].name; x.fillText(nm.length > 16 ? nm.slice(0, 15) + '…' : nm, cx, 250); F(220, 800); x.fillText(String(t === 'A' ? r.a : r.b), cx, 500); });
+  x.fillStyle = '#5f6b7a'; F(120, 300); x.fillText(':', W / 2, 480);
+  F(44, 600); x.fillStyle = '#e8edf3'; x.direction = 'ltr'; x.fillText(r.S.filter(z => z.a || z.b).map(z => `${z.a}-${z.b}`).join('   '), W / 2, 610); x.direction = 'rtl';
+  x.strokeStyle = '#2a3341'; x.lineWidth = 2; x.beginPath(); x.moveTo(80, 680); x.lineTo(W - 80, 680); x.stroke();
+  [['A', W - 90], ['B', W / 2 - 30]].forEach(([t, rx]) => { x.textAlign = 'right'; x.fillStyle = tc(m, t); F(36); x.fillText('הבולטות', rx, 750);
+    Object.entries(c[t].P).sort((a, b) => pts(b[1]) - pts(a[1])).slice(0, 3).forEach(([id, s], i) => { const p = pl(m, id); if (!p) return; x.fillStyle = '#e8edf3'; F(40, 600); x.fillText(`${p.no ?? ''} ${p.name.split(' ')[0]}`, rx, 830 + i * 90); x.fillStyle = '#9fadc0'; F(32, 500); x.fillText(`${pts(s)} נק׳ · ${s.aP} בהתקפה · ${s.sP} אסים · ${s.bP} חסימות`, rx, 870 + i * 90); }); });
+  x.textAlign = 'center'; x.fillStyle = '#5f6b7a'; F(28, 500); x.fillText('סטטיסטיקת כדורעף', W / 2, H - 60);
+  const b = await new Promise(ok => cv.toBlob(ok, 'image/png')), n = `סיכום ${m.T.A.name} - ${m.T.B.name} ${m.date}.png`.replace(/["'\/\\]/g, ''), fl = new File([b], n, { type: 'image/png' });
+  if (navigator.canShare && navigator.canShare({ files: [fl] })) { try { await navigator.share({ files: [fl], title: n }); return; } catch (e) { if (e.name === 'AbortError') return; } } dl(b, n);
+}
+async function gSheet() { const { b, n } = excel(1), r = await gFolder(GD.root), fd = new FormData(); fd.append('m', new Blob([JSON.stringify({ name: n.replace(/\.xlsx$/, ''), parents: [r], mimeType: 'application/vnd.google-apps.spreadsheet' })], { type: 'application/json' })); fd.append('f', b);
+  const res = await gApi('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id,webViewLink', { method: 'POST', body: fd }); setTimeout(() => dlg(`<h2>הגיליון מוכן</h2><p>נשמר בתיקייה "${GD.root}" בדרייב.</p><p><a href="${E(res.webViewLink)}" target="_blank" rel="noopener" style="color:var(--foc)">פתיחת הגיליון ב-Google Sheets</a></p>`, () => { }), 0); return 'הגיליון נוצר בדרייב'; }
+function sideRender() { if (VIEW) return; let sd = $('#side'); if (!sd) { sd = document.createElement('nav'); sd.id = 'side'; sd.setAttribute('aria-label', 'ניווט ראשי'); document.body.prepend(sd); }
+  const PG = PAGES.includes(view); sd.innerHTML = gx(sideNav()); const b = document.body.classList; b.add('shell'); b.toggle('rail', !PG); b.toggle('noside', view === 'welcome' || (view === 'code' && tabM)); b.toggle('pg', PG); }
+
+// ---- multi-team: every team has its own stats, games and player history
+let teamTab = 'roster', plK = '', plT = '';
+const tGames = (n, s) => DB.M.map((m, i) => [m, i]).filter(([m]) => (m.T.A.name === n || m.T.B.name === n) && (!s || seasonOf(m) === s)).sort((a, b) => (b[0].date || '').localeCompare(a[0].date || ''));
+const tList = (n, ms) => ms.flatMap(m => m.sets.map((_, i) => [m, i, m.T.B.name === n && m.T.A.name !== n]));
+const sideOf = (m, n) => m.T.B.name === n && m.T.A.name !== n ? 'B' : 'A';
+function teamStats(n) {
+  const L = tGames(n, DB.seas), ms = L.map(x => x[0]), c = collect(tList(n, ms), skey), N = {};
+  ms.forEach(m => m.T[sideOf(m, n)].P.forEach(p => { const k = skey(p); N[k] = N[k] || { name: p.name, no: p.no, role: p.role, g: 0 }; N[k].g++; }));
+  const rot = [1, 6, 5, 4, 3, 2].map(k => { const r = c.A.rotS[k] || { s: 0, sw: 0, r: 0, rw: 0 }; return `<tr><td>מוסר/ת בעמדה ${k}</td><td>${pctS(r.rw, r.r)} <small class="mu">(${r.rw}/${r.r})</small></td><td>${pctS(r.sw, r.s)} <small class="mu">(${r.sw}/${r.s})</small></td></tr>`; }).join('');
+  const rows = Object.entries(N).sort((a, b) => pts(c.A.P[b[0]] || F0()) - pts(c.A.P[a[0]] || F0()) || (a[1].no ?? 99) - (b[1].no ?? 99));
+  return `${c.det ? '' : '<p class="mu">אין עדיין נקודות מסומנות במשחקים של הקבוצה הזו, רק סגלים ותוצאות.</p>'}
+<div class="scroll"><table class="t ctab"><tr><th></th><th>משחקים</th>${statHead.replace('<tr><th></th>', '')}${rows.map(([k, p]) => `<tr><td class="nm"><button class="lnk" data-a="plh" data-v="${E(k)}">${p.no ?? ''} ${E(p.name)}</button></td><td>${p.g}</td>${statRow(c.A.P[k] || F0(), '').replace(/^<tr><td class="nm"><\/td>/, '')}`).join('')}${statRow(c.A.tot, '<b>כל הקבוצה</b>').replace('<td class="nm">', '<td class="nm" colspan="2">')}</table></div>
+<h3 style="margin-top:16px">לפי סיבוב</h3><table class="t"><tr><th></th><th>Side-out</th><th>Break point</th></tr>${rot}</table>`;
+}
+function teamGamesTab(n) { const L = tGames(n, DB.seas); return `<div class="glist">${L.map(([m, i]) => gCard(m, i, 0, n)).join('') || '<p class="mu">אין משחקים לקבוצה הזו.</p>'}</div>`; }
+function plView() {
+  const n = plT, L = tGames(n, '').reverse(), rows = []; let tot = F0(), info = null;
+  L.forEach(([m, i]) => { const t = sideOf(m, n), p = m.T[t].P.find(p => skey(p) === plK); if (!p) return; info = p; const c = collect(tList(n, [m]), skey).A.P[plK], r = mRes(m), my = t === 'A' ? r.a : r.b, th = t === 'A' ? r.b : r.a;
+    if (c) for (const k in tot) tot[k] += c[k] || 0; rows.push([m, i, p, c, my, th, t]); });
+  if (!info) return '<div class="page"><p class="mu">השחקנית לא נמצאה.</p></div>';
+  const mx = Math.max(1, ...rows.map(x => x[3] ? pts(x[3]) : 0)), per = rows.filter(x => x[3]);
+  return `<div class="page"><div class="card row"><button data-a="view" data-v="teams">→ ${E(n)}</button><span class="sp"></span><button class="noprint" data-a="print">הדפסה / PDF</button></div>
+<article class="card pcard"><div class="pch"><span class="pno" style="--c:${E((DB.teams[n] || {}).col || '#8a94a6')}">${info.no ?? '–'}</span><div><h2 style="margin:0">${E(info.name)}</h2><p class="mu" style="margin:2px 0">${E(n)} · ${ROLES[info.role] || 'שחקנית'} · ${rows.length} משחקים בסגל, ${per.length} עם נתונים</p></div></div>
+<div class="stats">${[['נקודות', pts(tot)], ['ממוצע למשחק', per.length ? (pts(tot) / per.length).toFixed(1) : '–'], ['התקפה', pctS(tot.aP, tot.aT)], ['קבלה חיובית', pctS(tot.rPos, tot.rT)], ['אסים', tot.sP], ['חסימות', tot.bP]].map(([l, v]) => `<div class="stat"><b>${v}</b><span>${l}</span></div>`).join('')}</div>
+${per.length ? `<h3>נקודות ממשחק למשחק</h3><div class="trend">${per.map(([m, , , c]) => `<div class="tb"><span style="height:${Math.round(pts(c) / mx * 100)}%"><b>${pts(c)}</b></span><small>${dd(m.date).slice(0, 5)}</small></div>`).join('')}</div>` : ''}
+<h3>כל המשחקים</h3><div class="scroll"><table class="t ctab"><tr><th>תאריך</th><th>יריבה</th><th>תוצאה</th><th>מס׳</th>${statHead.replace('<tr><th></th>', '')}${rows.reverse().map(([m, i, p, c, my, th, t]) => `<tr><td><button class="lnk" data-a="openm" data-v="${i}">${dd(m.date)}</button></td><td>${E(m.T[t === 'A' ? 'B' : 'A'].name)}</td><td class="ltr">${my || th ? `${my}:${th}` : '–'}</td><td>${p.no ?? ''}</td>${c ? statRow(c, '').replace(/^<tr><td class="nm"><\/td>/, '') : `<td colspan="12" class="mu">${p.on ? 'בסגל, בלי נתוני סימון' : 'לא פעילה במשחק'}</td></tr>`}`).join('')}${statRow(tot, '').replace(/^<tr><td class="nm"><\/td>/, '<tr><td colspan="4"><b>סה״כ</b></td>')}</table></div></article></div>`;
+}
+
+// ---- import of a score sheet transcript (format vbsheet-1). No guessing: the point order is rebuilt from the serve boxes.
+function sheetRally(s, i, w) { // s: one set of the transcript; returns {seq, sc, w:[warnings]}
+  const g = i === 4 ? 15 : 25, a = { A: 0, B: 0 }, box = { A: [...(s.serves.A || [])], B: [...(s.serves.B || [])] }, end = () => Math.max(a.A, a.B) >= g && Math.abs(a.A - a.B) >= 2, ot = t => t === 'A' ? 'B' : 'A';
+  let srv = s.first, seq = '', guard = 0;
+  while (!end() && guard++ < 200) { const v = box[srv].shift(); if (v == null) { w.push(`מערכה ${i + 1}: נגמרו המשבצות של קבוצה ${srv === 'A' ? 'א' : 'ב'} בתוצאה ${a.A}:${a.B}`); break; }
+    if (v < a[srv]) w.push(`מערכה ${i + 1}: משבצת ${v} של קבוצה ${srv === 'A' ? 'א' : 'ב'} קטנה מהתוצאה שלה (${a[srv]})`);
+    while (a[srv] < v && !end()) { a[srv]++; seq += srv; } if (end()) break; const o = ot(srv); a[o]++; seq += o; srv = o; }
+  if (s.final && (s.final[0] !== a.A || s.final[1] !== a.B)) w.push(`מערכה ${i + 1}: לפי המשבצות יוצא ${a.A}:${a.B}, אבל בטופס כתוב ${s.final[0]}:${s.final[1]}`);
+  return seq;
+}
+function sheetImport(J) {
+  if (!J || J.format !== 'vbsheet-1') throw new Error('זה לא קובץ טופס משחק (format: vbsheet-1)');
+  const w = [], AB = ['A', 'B'], m = mkMatch(J.teams.A.name.trim(), J.teams.B.name.trim(), J.date || new Date().toISOString().slice(0, 10), J.time || '');
+  Object.assign(m, { comp: J.comp || m.comp, city: J.city || '', hall: J.hall || '', g: J.gender === 'm' ? 'm' : 'f', ref: (J.referees || []).join(', '), fromSheet: 1, round: J.round || '' });
+  const prevRole = (t, p) => { const R = (DB.teams || {})[m.T[t].name]; const q = (R && R.P || []).find(q => skey(q) === skey(p)) || [...DB.M].reverse().flatMap(x => AB.filter(z => x.T[z].name === m.T[t].name).flatMap(z => x.T[z].P)).find(q => skey(q) === skey(p)); return q ? q.role || '' : ''; };
+  for (const t of AB) { const T = J.teams[t];
+    m.T[t].P = T.players.map(p => ({ id: t + 's' + p.no, name: String(p.name).trim(), no: +p.no, site: null, on: 1, role: p.libero ? 'L' : prevRole(t, { name: p.name }), ...(p.captain ? { cap: 1 } : {}) }));
+    m.T[t].coach = T.coach || ''; m.T[t].staff = { ...(T.staff || {}) }; m.T[t].staffOk = 1; if (DB.teams && DB.teams[m.T[t].name] && DB.teams[m.T[t].name].col) m.T[t].col = DB.teams[m.T[t].name].col; }
+  const id = (t, no, i) => { const p = m.T[t].P.find(p => p.no === +no); if (!p) w.push(`מערכה ${i + 1}: מספר ${no} של קבוצה ${t === 'A' ? 'א' : 'ב'} לא נמצא בסגל`); return p ? p.id : ''; };
+  m.res = []; (J.sets || []).forEach((s, i) => { if (!s || !s.serves) return; const S = m.sets[i];
+    S.first = s.first; S.start = s.start || ''; S.end = s.end || ''; for (const t of AB) S.L[t] = (s.lineup[t] || []).map(no => id(t, no, i)); S.St = {}; for (const t of AB) if (s.setter && s.setter[t] != null) S.St[t] = id(t, s.setter[t], i);
+    S.sheet = sheetRally(s, i, w); m.res[i] = s.final || [(S.sheet.match(/A/g) || []).length, (S.sheet.match(/B/g) || []).length];
+    const ev = [], slot = { A: [...S.L.A], B: [...S.L.B] }, n = sc => { const [x, y] = String(sc).split(/[:\-]/).map(Number); return x + y; };
+    for (const t of AB) { (s.subs && s.subs[t] || []).forEach(u => { const k = +u.pos - 1, i2 = id(t, u.in, i); if (k < 0 || k > 5 || !i2) return; ev.push({ k: 'sub', n: n(u.score), tm: t, i: i2, o: '', pos: k }); });
+      (s.timeouts && s.timeouts[t] || []).forEach(sc => ev.push({ k: 'to', n: n(sc), tm: t })); }
+    ev.sort((x, y) => x.n - y.n).forEach(e => { if (e.k === 'sub') { e.o = slot[e.tm][e.pos]; slot[e.tm][e.pos] = e.i; delete e.pos; } });
+    S.ev = ev; });
+  const noS = AB.filter(t => m.sets.some(S => S.sheet && setterSlot(m, S, t) < 0)).map(t => m.T[t].name); if (noS.length) w.push(`לא ידוע מי המוסר/ת אצל ${noS.join(' ושל ')}. בלי זה אין ניתוח לפי סיבוב: בוחרים מוסר/ת במסך הסידור של כל מערכה, או מסמנים תפקיד בדף הקבוצות.`);
+  addMatch(m); return { m, w };
+}
+function sheetLoad(txt) { let J; try { J = JSON.parse(String(txt).replace(/^[^{]*/, '').replace(/[^}]*$/, '')); } catch (e) { toast('הטקסט אינו JSON תקין', true); return; }
+  try { const { m, w } = sheetImport(J); view = 'code'; save(); draw(); const r = mRes(m);
+    setTimeout(() => dlg(`<h2>הטופס נטען</h2><p><b>${E(m.T.A.name)} - ${E(m.T.B.name)}</b>, ${dd(m.date)}: <span class="ltr">${r.a}:${r.b}</span> (${r.S.filter(z => z.a || z.b).map(z => z.a + '-' + z.b).join(', ')})</p><p>${m.T.A.P.length + m.T.B.P.length} שחקנים, ${m.sets.reduce((a, s) => a + setLen(s), 0)} נקודות לפי הסדר, ${m.sets.reduce((a, s) => a + s.ev.filter(e => e.k === 'sub').length, 0)} חילופים, ${m.sets.reduce((a, s) => a + s.ev.filter(e => e.k === 'to').length, 0)} פסקי זמן.</p>${w.length ? `<div class="ban warn"><b>לבדוק מול הטופס:</b><ul>${w.map(x => `<li>${E(x)}</li>`).join('')}</ul></div>` : ''}${w.some(x => /^מערכה/.test(x)) ? '' : '<p>✓ כל המערכות תואמות לתוצאות שבטופס.</p>'}`, () => { }), 0);
+  } catch (e) { toast(e.message || 'הייבוא נכשל', true, 8000); } }
+
 function draw() {
-  if (batch) return;
+  if (batch) return; DB.prof = DB.prof || {};
   if (M()) for (const t of ['A', 'B']) document.documentElement.style.setProperty('--' + t, tc(M(), t));
   document.body.classList.toggle('bigv', bigV); document.body.classList.toggle('tab', !VIEW && tabM); document.body.classList.toggle('novid', !vname); document.body.classList.toggle('crtm', !!crtM);
   const sc = $('main').scrollTop, unk = !M().sets.some(s => setReady(s) && setterSlot(M(), s, 'B') >= 0);
   if (VIEW) { $('header').innerHTML = `<div class="hb"><nav class="seg">${[['ral', 'מהלכים'], ['report', 'דוחות'], ['an', 'ניתוח וידאו'], ['hl', `היילייט (${HL.items.length})`]].map(([k, n]) => `<button class="${view === k ? 'on' : ''}" data-a="view" data-v="${k}">${n}</button>`).join('')}</nav><span class="sp"></span><span class="mu">צפייה בלבד · <bdi>${E(M().T.A.name)}</bdi> - <bdi>${E(M().T.B.name)}</bdi> · ${E(M().date.split('-').reverse().join('.'))}</span></div>${location.protocol === 'file:' && M().yt ? `<div class="ban warn" style="flex-basis:100%">הסרטון מיוטיוב לא מתנגן כשהקובץ נפתח ישירות מהמחשב. כדי לראות אותו צריך לפתוח את הקובץ מקישור באינטרנט.</div>` : ''}`; }
+  else if (PAGES.includes(view)) { $('header').innerHTML = view === 'welcome' ? '' : pageHead(); }
   else { const m = M(), seg = L => `<nav class="seg">${L.map(([k, n]) => `<button class="${view === k ? 'on' : ''}" data-a="view" data-v="${k}" ${view === k ? 'aria-current="page"' : ''}>${n}</button>`).join('')}</nav>`, SS = m.sets.map(setSc), won = t => SS.filter(z => z.w === t).length;
     $('header').innerHTML = `<div class="hb"><div class="sb" title="מערכות"><span class="tn" style="--c:var(--A)">${E(m.T.A.name)}</span><b class="ltr">${won('A')}</b><i>:</i><b class="ltr">${won('B')}</b><span class="tn" style="--c:var(--B)">${E(m.T.B.name)}</span></div>
 ${seg([['code', 'סימון'], ['bench', 'ספסל']])}${seg([['ral', 'מהלכים'], ['report', 'דוחות'], ['an', 'וידאו'], ['hl', `היילייט${HL.items.length ? ` <small>${HL.items.length}</small>` : ''}`]])}<span class="sp"></span>
-${!m.T.A.ok || !m.T.B.ok ? '<button class="hw" data-a="view" data-v="setup">לאמת מספרים</button>' : unk ? '<button class="hw" data-a="view" data-v="setup">להגדיר מוסרת ליריבה</button>' : ''}<nav class="seg tools"><button class="${view === 'setup' ? 'on' : ''}" data-a="view" data-v="setup" title="סגלים, שישיות, טופס משחק והגדרות">סגלים</button><button class="${tabM ? 'on' : ''}" data-a="tabm" title="כפתורים גדולים למסך מגע">טאבלט</button><button data-a="filem">קובץ ▾</button></nav><span class="svd ${saveErr ? 'bad' : ''}" title="${saveErr ? 'השמירה נכשלה. כדאי להוריד גיבוי' : 'כל השינויים נשמרו במכשיר'}">${saveErr ? 'לא נשמר' : 'נשמר'}</span></div>
+${!m.T.A.ok || !m.T.B.ok ? '<button class="hw" data-a="view" data-v="setup">לאמת מספרים</button>' : unk ? '<button class="hw" data-a="view" data-v="setup">להגדיר מוסרת ליריבה</button>' : ''}<nav class="seg tools"><button class="home1" data-a="view" data-v="home" title="דף הבית" aria-label="דף הבית">⌂</button><button class="${view === 'setup' ? 'on' : ''}" data-a="view" data-v="setup" title="סגלים, שישיות, טופס משחק והגדרות">סגלים</button><button class="${tabM ? 'on' : ''}" data-a="tabm" title="כפתורים גדולים למסך מגע">טאבלט</button><button data-a="filem">קובץ ▾</button></nav><span class="svd ${saveErr ? 'bad' : ''}" title="${saveErr ? 'השמירה נכשלה. כדאי להוריד גיבוי' : 'כל השינויים נשמרו במכשיר'}">${saveErr ? 'לא נשמר' : 'נשמר'}</span></div>
 ${view === 'code' || view === 'bench' ? `<div class="sets">${SS.map((z, i) => `<button class="${DB.si === i && view === 'code' ? 'on' : ''} ${z.w ? 'w' + z.w : ''}" data-a="${view === 'code' ? 'set' : 'setb'}" data-v="${i}"><small>מערכה ${i + 1}</small><b class="ltr">${z.a || z.b ? `${z.a}:${z.b}` : '–'}</b></button>`).join('')}</div>` : ''}`;
     if (location.protocol === 'file:') $('header').insertAdjacentHTML('beforeend', `<div class="ban bad" style="flex-basis:100%">הכלי נפתח בלחיצה כפולה על הקובץ. במצב הזה הנתונים נשמרים בנפרד מהנתונים שנשמרים כשפותחים דרך קובץ ההפעלה, ויוטיוב לא יעבוד. כדי לא לפצל נתונים: לסגור את הלשונית ולפתוח דרך "הפעלה - Mac" או "הפעלה - Windows". (אם עבדת כאן, קודם להוריד גיבוי ולטעון אותו שם.)</div>`); }
-  $('main').innerHTML = gx({ code: codeView, bench: benchView, ral: ralView, hl: hlView, report: reportView, an: anView, setup: setupView }[view]()); $('header').innerHTML = gx($('header').innerHTML); try { pointFx(); autoNext(); if (view === 'code') scoreAnim(); const lr = $('#lastr'); if (lr && view !== 'code') lr.hidden = true; } catch (e) { } flash = ''; mountV(); $('main').scrollTop = sc; placeY();
+  $('main').innerHTML = gx({ code: codeView, bench: benchView, ral: ralView, hl: hlView, report: reportView, an: anView, setup: setupView, home: homeView, games: gamesView, teams: teamsView, seasons: seasonsView, out: outView, settings: settingsView, account: accountView, welcome: welcomeView, card: cardView, opp: oppView, pl: plView }[view]()); sideRender(); $('header').innerHTML = gx($('header').innerHTML); try { pointFx(); autoNext(); if (view === 'code') scoreAnim(); const lr = $('#lastr'); if (lr && view !== 'code') lr.hidden = true; } catch (e) { } flash = ''; mountV(); $('main').scrollTop = sc; placeY();
 }
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-a]'); if (b) { b.blur(); if (!VIEW && b.closest('#crt')) crtPre(b, e); const k = b.dataset.a; const dd = b.closest('dialog'); if (dd) dd.close(); if (VIEW && !['rz', 'hllink', 'hlmine', 'hl', 'hlall', 'hlmv', 'hlp', 'hlplay', 'hlclr', 'hlexp', 'hlcsv', 'hlyt', 'afx', 'bigv', 'fs', 'view', 'rset', 'rclip', 'play', 'jmp', 'file', 'yt', 'ytgo', 'print', 'xlsx', 'clip', 'allclips'].includes(k)) return; ACT[k](b.dataset); if (!['rs', 're', 'filem', 'savem', 'hllink', 'hlp', 'hlplay', 'hlexp', 'hlyt', 'fs', 'rclip', 'share', 'play', 'jmp', 'file', 'imp', 'print', 'xlsx', 'bak', 'clip', 'allclips', 'setter', 'paste', 'newm', 'tap', 'q', 'undo', 'next', 'force', 'go', 'quick', 'ty', 'z', 'bl', 'skill', 'other', 'serr', 'ace', 'serve', 'del', 'bout', 'blk', 'srvgo', 'whob'].includes(k)) draw(); return; }
@@ -1475,6 +1784,14 @@ document.addEventListener('change', e => {
   if (D.f) { AF[D.f] = t.value; if (D.f === 'tm') AF.p = ''; if (D.f === 's') { AF.q = ''; AF.aft = ''; AF.az = ''; } if (D.f === 'wp') AF.wz = ''; return draw(); }
   if (D.sh != null) { const s = M().sets[+D.sh], v = t.value.toUpperCase().replace(/א/g, 'A').replace(/ב/g, 'B').replace(/[^AB]/g, ''), n = s.R.filter(Boolean).length; s.sheet = v; flash = v && v.length < s.R.length ? `שים לב: במערכה ${+D.sh + 1} כבר סומנו ${s.R.length} נקודות, והטופס קצר יותר` : ''; save(); return draw(); }
   if ('gen' in D) { M().g = t.value === 'm' ? 'm' : 'f'; save(); return draw(); }
+  if ('season' in D) { DB.seas = t.value; save(); return draw(); }
+  if ('gq' in D) { gq_ = t.value; draw(); const q = document.querySelector('[data-gq]'); if (q) { q.focus(); q.setSelectionRange(q.value.length, q.value.length); } return; }
+  if (D.tr) { const T = teamsReg()[teamSel], p = T.P[+D.i]; if (D.tr === 'on') p.on = t.checked ? 1 : 0; else if (D.tr === 'no') p.no = /^\d{1,2}$/.test(t.value.trim()) ? +t.value : null; else if (D.tr === 'name') p.name = t.value.trim() || p.name; else p.role = t.value; T.auto = 0; save(); return draw(); }
+  if ('tcolr' in D) { const T = teamsReg()[teamSel]; T.col = t.value; T.auto = 0; DB.M.forEach(m => ['A', 'B'].forEach(k => { if (m.T[k].name === teamSel) m.T[k].col = t.value; })); save(); return draw(); }
+  if (D.tst) { const T = teamsReg()[teamSel], v = t.value.trim(); if (D.tst === 'coach') T.coach = v; else (T.staff = T.staff || {})[D.tst] = v; T.auto = 0; save(); return draw(); }
+  if (D.prof) { DB.prof[D.prof] = t.value.trim(); save(); return draw(); }
+  if (D.lset) { localStorage.setItem(D.lset, t.value.trim()); toast('נשמר'); return; }
+  if ('cardp' in D) { cardP = t.value; return draw(); } if ('opp' in D) { oppSel = t.value; return draw(); }
   if (D.stf) { const T = M().T[D.stf], v = t.value.trim(); if (D.k === 'coach') T.coach = v; else (T.staff = T.staff || {})[D.k] = v; T.staffOk = 0; save(); return draw(); }
   if (D.tname) { const v = t.value.trim(); if (v) { M().T[D.tname].name = v; save(); } return draw(); }
   if (D.r === 'name') { const v = t.value.trim(); if (v) { pl(M(), D.p).name = v; save(); } return draw(); }
@@ -1509,7 +1826,8 @@ document.addEventListener('keydown', e => {
 });
 hlFromHash(); window.addEventListener('hashchange', () => { if (hlFromHash()) draw(); });
 // first time on this device: no sample game, start with a new game
-if (firstRun) { DB.M = [Object.assign(mkMatch('מכבי תל אביב', 'יריבה', new Date().toISOString().slice(0, 10)), { blank: 1 })]; DB.cur = DB.si = DB.ri = 0; view = 'setup'; save(); setTimeout(() => { if (DB.M.length === 1 && DB.M[0].blank && !document.querySelector('dialog[open]')) ACT.newm(); }, 600); }
+if (firstRun) { DB.M = [Object.assign(mkMatch('מכבי תל אביב', 'יריבה', new Date().toISOString().slice(0, 10)), { blank: 1 })]; DB.cur = DB.si = DB.ri = 0; view = 'welcome'; save(); }
+else if (!VIEW && view === 'code' && DB.M.length > 1 && !DB.prof.welcomed) { view = 'home'; DB.prof.welcomed = 1; }
 draw();
 
 window.addEventListener('resize', () => { splPlace(); if (czFit) czAuto(); placeY(); if (view === 'report' && repZ !== null && repZ !== 'fit') return; if (view === 'report') draw(); }); document.addEventListener('fullscreenchange', () => setTimeout(placeY, 50)); $('main').addEventListener('scroll', placeY);
