@@ -1016,7 +1016,7 @@ function crtPre(b, e) {
 function stampAt(p, ax) { const T = rally().T, y = T[T.length - 1]; if (y && y.p === p && !y.at) { y.at = ax.split(',').map(Number); save(); draw(); } }
 const tXY = (x, d, bottom) => bottom ? [1.5 + x, 11 + d] : [10.5 - x, 11 - d];
 let vertM = localStorage.getItem('vbvert') === '1';
-const APPV = '19.12.26 · 61', TC0 = { A: '#f5c518', B: '#ff8066' }, tc = (m, t) => (m && m.T[t].col) || TC0[t];
+const APPV = '19.12.26 · 62', TC0 = { A: '#f5c518', B: '#ff8066' }, tc = (m, t) => (m && m.T[t].col) || TC0[t];
 const pct = (X, Y) => vertM ? `left:${X / 12 * 100}%;top:${Y / 22 * 100}%` : `left:${(22 - Y) / 22 * 100}%;top:${X / 12 * 100}%`;
 // a rectangle on the court: lateral X0..X0+w, length Y0..Y0+h
 const rectS = (X0, Y0, w, h) => vertM ? `left:${X0 / 12 * 100}%;top:${Y0 / 22 * 100}%;width:${w / 12 * 100}%;height:${h / 22 * 100}%` : `left:${(22 - Y0 - h) / 22 * 100}%;top:${X0 / 12 * 100}%;width:${h / 22 * 100}%;height:${w / 12 * 100}%`;
@@ -1252,14 +1252,14 @@ function completeness(m) { // how much of the match is fully coded and passes th
   L.forEach(([s, i]) => { const c = collect([[m, i]], p => p.id); N += setLen(s); D += c.det; checks(m, i).forEach(([y]) => { all++; if (y) ok++; }); });
   return { N, D, pct: N ? Math.round(D / N * 100) : 0, ck: all ? Math.round(ok / all * 100) : 0, full: N > 0 && D === N && ok === all };
 }
-function setFlow(m, si) { // per point: winner, server, score, timeouts before it
+function ptFlow(m, si) { // per point: winner, server, score, timeouts before it
   const s = m.sets[si], P = [], sc = { A: 0, B: 0 }; let srv = s.first;
   for (let i = 0; i < setLen(s); i++) { const w = winAt(s, i); if (!w) break; const to = s.ev.filter(e => e.k === 'to' && e.n === i).map(e => e.tm);
     P.push({ i, w, srv, to, a: sc.A, b: sc.B }); sc[w]++; if (w !== srv) srv = w; }
   return P;
 }
 function momentumSvg(m, si, u) {
-  const P = setFlow(m, si); if (P.length < 4) return '';
+  const P = ptFlow(m, si); if (P.length < 4) return '';
   const o = OT(u), W = 640, H = 150, n = P.length; let d = 0; const Y = [0];
   P.forEach(p => { d += p.w === u ? 1 : -1; Y.push(d); });
   const mx = Math.max(4, ...Y.map(Math.abs)), x = k => 20 + k * (W - 40) / n, y = v => H / 2 - v * (H / 2 - 14) / mx;
@@ -1286,13 +1286,13 @@ function insights(m, u) { // plain sentences, only where the sample is big enoug
   if (tr >= 20) ks.forEach(k => { const r = R[k]; if (r.r >= 6) { const d = Math.round((r.rw / r.r - tw / tr) * 100); if (Math.abs(d) >= 15) out.push([Math.abs(d), `ברוטציה P${k} אחוז ה-Side-out ${d < 0 ? 'נמוך' : 'גבוה'} ב-${Math.abs(d)} נקודות אחוז מהממוצע של ${nm} (${r.rw} מתוך ${r.r}).`]); } });
   // serve errors right after a timeout
   let sE = 0, sEto = 0, sTo = 0;
-  L.forEach(([, si]) => { const s = m.sets[si]; setFlow(m, si).forEach(p => { const T = (s.R[p.i] || {}).T || [], sv = T.find(x => x.s === 'S'); if (!sv || sv.tm !== u) return; const aft = p.to.length > 0; if (aft) sTo++; if (sv.q === '=') { sE++; if (aft) sEto++; } }); });
+  L.forEach(([, si]) => { const s = m.sets[si]; ptFlow(m, si).forEach(p => { const T = (s.R[p.i] || {}).T || [], sv = T.find(x => x.s === 'S'); if (!sv || sv.tm !== u) return; const aft = p.to.length > 0; if (aft) sTo++; if (sv.q === '=') { sE++; if (aft) sEto++; } }); });
   if (sE >= 5 && sEto >= 2) out.push([sEto / sE * 60, `${Math.round(sEto / sE * 100)}% מטעויות ההגשה של ${nm} (${sEto} מתוך ${sE}) היו בהגשה הראשונה אחרי פסק זמן.`]);
   // attack after good vs bad reception
   const ef = a => a[0] ? (a[1] - a[2] - a[3]) / a[0] : null, P = g.kr.pos, N = g.kr.neg, ep = ef(P), en = ef(N);
   if (P[0] >= 8 && N[0] >= 8) { const t = ep > 0 && en > 0 && ep / en >= 1.5 ? `גבוהה פי ${(ep / en).toFixed(1)} מזו` : `${Math.round(ep * 100)}% לעומת ${Math.round(en * 100)}%`; if (Math.abs(ep - en) >= .15) out.push([Math.abs(ep - en) * 100, `יעילות ההתקפה של ${nm} אחרי קבלה טובה (# או +) הייתה ${t} שאחרי קבלה חלשה (${P[0]} ו-${N[0]} התקפות).`]); }
   // points lost in opponent serve runs of 4+
-  let lost = 0, nr = 0; L.forEach(([, si]) => { const F = setFlow(m, si); let k = 0; while (k < F.length) { let j = k; while (j < F.length && F[j].w === o && F[j].srv === o) j++; if (j - k >= 4) { lost += j - k; nr++; } k = j > k ? j : k + 1; } });
+  let lost = 0, nr = 0; L.forEach(([, si]) => { const F = ptFlow(m, si); let k = 0; while (k < F.length) { let j = k; while (j < F.length && F[j].w === o && F[j].srv === o) j++; if (j - k >= 4) { lost += j - k; nr++; } k = j > k ? j : k + 1; } });
   if (lost >= 6) out.push([lost * 2, `${nm} איבדה ${lost} נקודות ב-${nr} רצפי הגשה של ${m.T[o].name} של ארבע נקודות ומעלה.`]);
   // serve pressure
   const sT = g.tot.sT; if (sT >= 20) { const ae = g.tot.sP, er = g.tot.sE; if (er >= ae * 2 && er >= 6) out.push([er, `ל${nm} היו ${er} טעויות הגשה מול ${ae === 1 ? 'אס אחד' : ae + ' אסים'}${ae ? `: כל אס עלה בערך ${(er / ae).toFixed(1)} טעויות` : ''}.`]); }
